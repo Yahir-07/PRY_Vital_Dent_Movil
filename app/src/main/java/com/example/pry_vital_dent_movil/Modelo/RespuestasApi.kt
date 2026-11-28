@@ -105,3 +105,22 @@ data class DatosAvanceTratamiento(
 
 // foto = JPG en base64, o null si el paciente todavía no tiene foto
 data class DatosFotoPerfil(val foto: String?)
+
+// ---------- Detalle de consulta y receta (HIS-04) ----------
+
+// Lo que responde detalle_historial.php. Todo puede llegar vacío, y receta es null si la consulta no tuvo receta
+data class DatosDetalleHistorial(
+    val fecha: String?,
+    val doctor: String?,
+    val especialidad: String?,
+    val diagnostico: String?,
+    val observaciones: String?,
+    val seguimiento: String?,
+    val receta: DatosReceta?
+)
+
+data class DatosReceta(
+    val folio: String?,
+    val indicaciones: String?,
+    val medicamentos: List<DataMedicamento>?
+)

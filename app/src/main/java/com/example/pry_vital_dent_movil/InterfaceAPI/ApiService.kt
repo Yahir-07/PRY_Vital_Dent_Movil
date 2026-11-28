@@ -11,6 +11,7 @@ import com.example.pry_vital_dent_movil.Modelo.DatosFotoPerfil
 import com.example.pry_vital_dent_movil.Modelo.DatosOpcionesPago
 import com.example.pry_vital_dent_movil.Modelo.DatosPagoCreado
 import com.example.pry_vital_dent_movil.Modelo.DatosHistorial
+import com.example.pry_vital_dent_movil.Modelo.DatosDetalleHistorial
 import com.example.pry_vital_dent_movil.Modelo.DatosInicio
 import com.example.pry_vital_dent_movil.Modelo.DatosLogin
 import com.example.pry_vital_dent_movil.Modelo.DatosPagos
@@ -145,6 +146,13 @@ interface ApiService {
         @Header(RetrofitClient.ENCABEZADO_TOKEN) token: String,
         @Query("filtro") filtro: String
     ): Call<RespuestaApi<DatosHistorial>>
+
+    // id = "Q12" si tocó una consulta o "R5" si tocó una receta (HIS-04)
+    @GET("detalle_historial.php")
+    fun ObtenerDetalleHistorial(
+        @Header(RetrofitClient.ENCABEZADO_TOKEN) token: String,
+        @Query("id") idHistorial: String
+    ): Call<RespuestaApi<DatosDetalleHistorial>>
 
     // ---------- Realizar pago con Mercado Pago (PAG-02, PAG-04) ----------
 
