@@ -3,20 +3,21 @@ package com.example.pry_vital_dent_movil.Vista
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.doOnLayout
+import androidx.fragment.app.Fragment
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.tabs.TabLayout
 import com.example.pry_vital_dent_movil.R
 import com.example.pry_vital_dent_movil.Presentador.clsTipoBracketsPresentador
-import com.google.android.material.appbar.MaterialToolbar
-import android.widget.ImageView
 
-class clsTipoBracketsVista : AppCompatActivity() {
+// Es un Fragment (una pantalla que vive dentro de otra): se muestra dentro de Mis tratamientos,
+// abajo del botón "Agregar tratamiento". Fragment(R.layout...) le dice qué diseño va a usar.
+class clsTipoBracketsVista : Fragment(R.layout.fragment_tipos_brackets) {
     private lateinit var presentador: clsTipoBracketsPresentador
-    private lateinit var tbTiposBrackets: MaterialToolbar
     private lateinit var tlFiltroBrackets: TabLayout
     private lateinit var cvBracketsMetalicos: MaterialCardView
     private lateinit var tvVerCaracteristicasMetalicos: TextView
@@ -39,37 +40,37 @@ class clsTipoBracketsVista : AppCompatActivity() {
     private lateinit var ivBracketsZafiro: ImageView
     private lateinit var ivBracketsAutoligables: ImageView
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.fragment_tipos_brackets)
+    // En un Fragment esto es lo mismo que el onCreate de una Activity:
+    // aquí ya existe el diseño (view) y se buscan sus partes con view.findViewById
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
 
-        tbTiposBrackets = findViewById(R.id.tbTiposBrackets)
-        tlFiltroBrackets = findViewById(R.id.tlFiltroBrackets)
+        tlFiltroBrackets = view.findViewById(R.id.tlFiltroBrackets)
 
-        cvBracketsMetalicos = findViewById(R.id.cvBracketsMetalicos)
-        tvVerCaracteristicasMetalicos = findViewById(R.id.tvVerCaracteristicasMetalicos)
-        tvCaracteristicasMetalicos = findViewById(R.id.tvCaracteristicasMetalicos)
-        btnSolicitarValoracionMetalicos = findViewById(R.id.btnSolicitarValoracionMetalicos)
+        cvBracketsMetalicos = view.findViewById(R.id.cvBracketsMetalicos)
+        tvVerCaracteristicasMetalicos = view.findViewById(R.id.tvVerCaracteristicasMetalicos)
+        tvCaracteristicasMetalicos = view.findViewById(R.id.tvCaracteristicasMetalicos)
+        btnSolicitarValoracionMetalicos = view.findViewById(R.id.btnSolicitarValoracionMetalicos)
 
-        cvBracketsCeramicos = findViewById(R.id.cvBracketsCeramicos)
-        tvVerCaracteristicasCeramicos = findViewById(R.id.tvVerCaracteristicasCeramicos)
-        tvCaracteristicasCeramicos = findViewById(R.id.tvCaracteristicasCeramicos)
-        btnSolicitarValoracionCeramicos = findViewById(R.id.btnSolicitarValoracionCeramicos)
+        cvBracketsCeramicos = view.findViewById(R.id.cvBracketsCeramicos)
+        tvVerCaracteristicasCeramicos = view.findViewById(R.id.tvVerCaracteristicasCeramicos)
+        tvCaracteristicasCeramicos = view.findViewById(R.id.tvCaracteristicasCeramicos)
+        btnSolicitarValoracionCeramicos = view.findViewById(R.id.btnSolicitarValoracionCeramicos)
 
-        cvBracketsZafiro = findViewById(R.id.cvBracketsZafiro)
-        tvVerCaracteristicasZafiro = findViewById(R.id.tvVerCaracteristicasZafiro)
-        tvCaracteristicasZafiro = findViewById(R.id.tvCaracteristicasZafiro)
-        btnSolicitarValoracionZafiro = findViewById(R.id.btnSolicitarValoracionZafiro)
+        cvBracketsZafiro = view.findViewById(R.id.cvBracketsZafiro)
+        tvVerCaracteristicasZafiro = view.findViewById(R.id.tvVerCaracteristicasZafiro)
+        tvCaracteristicasZafiro = view.findViewById(R.id.tvCaracteristicasZafiro)
+        btnSolicitarValoracionZafiro = view.findViewById(R.id.btnSolicitarValoracionZafiro)
 
-        cvBracketsAutoligables = findViewById(R.id.cvBracketsAutoligables)
-        tvVerCaracteristicasAutoligables = findViewById(R.id.tvVerCaracteristicasAutoligables)
-        tvCaracteristicasAutoligables = findViewById(R.id.tvCaracteristicasAutoligables)
-        btnSolicitarValoracionAutoligables = findViewById(R.id.btnSolicitarValoracionAutoligables)
+        cvBracketsAutoligables = view.findViewById(R.id.cvBracketsAutoligables)
+        tvVerCaracteristicasAutoligables = view.findViewById(R.id.tvVerCaracteristicasAutoligables)
+        tvCaracteristicasAutoligables = view.findViewById(R.id.tvCaracteristicasAutoligables)
+        btnSolicitarValoracionAutoligables = view.findViewById(R.id.btnSolicitarValoracionAutoligables)
 
-        ivBracketsMetalicos = findViewById(R.id.ivBracketsMetalicos)
-        ivBracketsCeramicos = findViewById(R.id.ivBracketsCeramicos)
-        ivBracketsZafiro = findViewById(R.id.ivBracketsZafiro)
-        ivBracketsAutoligables = findViewById(R.id.ivBracketsAutoligables)
+        ivBracketsMetalicos = view.findViewById(R.id.ivBracketsMetalicos)
+        ivBracketsCeramicos = view.findViewById(R.id.ivBracketsCeramicos)
+        ivBracketsZafiro = view.findViewById(R.id.ivBracketsZafiro)
+        ivBracketsAutoligables = view.findViewById(R.id.ivBracketsAutoligables)
 
         presentador = clsTipoBracketsPresentador(this)
         presentador.CargarImagenes()
@@ -123,8 +124,9 @@ class clsTipoBracketsVista : AppCompatActivity() {
         IgualarAlturas()
     }
 
+    // requireContext() es la pantalla que contiene a este Fragment (Mis tratamientos)
     fun MostrarMensaje(mensaje: String) {
-        Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show()
+        Toast.makeText(requireContext(), mensaje, Toast.LENGTH_SHORT).show()
     }
 
     fun MostrarFiltroTodos() {
@@ -152,7 +154,7 @@ class clsTipoBracketsVista : AppCompatActivity() {
     }
 
     fun IrAAgendarValoracion(motivo: String) {
-        val intent = Intent(this, clsAgendarCitaVista::class.java)
+        val intent = Intent(requireContext(), clsAgendarCitaVista::class.java)
         intent.putExtra(clsAgendarCitaVista.EXTRA_MOTIVO, motivo) // le pasamos el motivo a Agendar cita
         startActivity(intent)
     }
@@ -164,26 +166,37 @@ class clsTipoBracketsVista : AppCompatActivity() {
         ivBracketsAutoligables.cargarImagen(urlAutoligables, R.drawable.img_brackets_autoligables)
     }
 
-    // Iguala la altura de las tarjetas que quedan en la misma fila (el Flow las acomoda de 2 en 2).
-    // Se le pone altura mínima al contenido de cada tarjeta; el <Space> del XML empuja el botón hasta abajo.
+    // Hace que todas las tarjetas visibles midan lo mismo que la más alta,
+    // así los botones "Solicitar valoración" quedan todos a la misma altura
+    // (el <Space> del XML empuja el botón hasta abajo de cada tarjeta).
+    // doOnLayout espera a que la pantalla ya esté acomodada, porque antes de eso las tarjetas todavía no tienen ancho y se miden mal.
     private fun IgualarAlturas() {
-        cvBracketsMetalicos.post {
-            listOf(cvBracketsMetalicos, cvBracketsCeramicos, cvBracketsZafiro, cvBracketsAutoligables)
-                .filter { it.visibility == View.VISIBLE }
-                .chunked(2)
-                .forEach { fila ->
-                    val contenidos = fila.map { it.getChildAt(0) }
-                    // Altura natural de cada contenido (sin el mínimo anterior)
-                    val alto = contenidos.maxOf { contenido ->
-                        contenido.minimumHeight = 0
-                        contenido.measure(
-                            View.MeasureSpec.makeMeasureSpec(contenido.width, View.MeasureSpec.EXACTLY),
-                            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-                        )
-                        contenido.measuredHeight
-                    }
-                    contenidos.forEach { it.minimumHeight = alto }
+        requireView().doOnLayout {
+            val tarjetas = listOf(cvBracketsMetalicos, cvBracketsCeramicos, cvBracketsZafiro, cvBracketsAutoligables)
+            val visibles = tarjetas.filter { it.visibility == View.VISIBLE }
+
+            // Lo de adentro de cada tarjeta (su LinearLayout) es lo que se estira
+            val contenidos = visibles.map { it.getChildAt(0) }
+
+            // 1. Se mide la altura real de cada una (primero se le quita la altura mínima de antes)
+            var altoMayor = 0
+            for (contenido in contenidos) {
+                contenido.minimumHeight = 0
+                contenido.measure(
+                    View.MeasureSpec.makeMeasureSpec(contenido.width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+                )
+                if (contenido.measuredHeight > altoMayor) {
+                    altoMayor = contenido.measuredHeight
                 }
+            }
+
+            // 2. Todas toman la altura de la más alta
+            for (contenido in contenidos) {
+                contenido.minimumHeight = altoMayor
+            }
         }
     }
 }
+
+// Lógica: muestra las tarjetas de brackets dentro de Mis tratamientos; filtra por pestaña, abre y cierra las características y "Solicitar valoración" lleva a Agendar cita con el motivo escrito.

@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.FragmentContainerView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.tabs.TabLayout
@@ -24,6 +25,7 @@ class clsMisTratamientosVista : AppCompatActivity() {
     private lateinit var rvTratamientos: RecyclerView
     private lateinit var tvAvisoTratamientos: TextView
     private lateinit var btnAgregarTratamiento: MaterialButton
+    private lateinit var fcvTiposBrackets: FragmentContainerView
     private lateinit var tratamientoAdaptador: TratamientoAdaptador
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,6 +37,7 @@ class clsMisTratamientosVista : AppCompatActivity() {
         rvTratamientos = findViewById(R.id.rvTratamientos)
         tvAvisoTratamientos = findViewById(R.id.tvAvisoTratamientos)
         btnAgregarTratamiento = findViewById(R.id.btnAgregarTratamiento)
+        fcvTiposBrackets = findViewById(R.id.fcvTiposBrackets)
 
         // 1. PRIMERO inicializamos el adaptador y lo configuramos en el RecyclerView
         tratamientoAdaptador = TratamientoAdaptador(emptyList()) { tratamientoSeleccionado ->
@@ -59,7 +62,7 @@ class clsMisTratamientosVista : AppCompatActivity() {
             override fun onTabReselected(tab: TabLayout.Tab?) {}
         })
 
-        // Botón "Agregar tratamiento", abre Tipos de brackets
+        // Botón "Agregar tratamiento": cambia entre la lista y los tipos de brackets (abajo del botón)
         btnAgregarTratamiento.setOnClickListener {
             presentador.ClickAgregarTratamiento()
         }
@@ -75,9 +78,19 @@ class clsMisTratamientosVista : AppCompatActivity() {
         tvAvisoTratamientos.text = mensaje
     }
 
-    fun IrATiposBrackets() {
-        val intent = Intent(this, clsTipoBracketsVista::class.java)
-        startActivity(intent)
+    // Los tipos de brackets (el Fragment del contenedor) aparecen en lugar de la lista
+    fun MostrarTiposBrackets() {
+        rvTratamientos.visibility = View.GONE
+        fcvTiposBrackets.visibility = View.VISIBLE
+    }
+
+    fun MostrarLista() {
+        fcvTiposBrackets.visibility = View.GONE
+        rvTratamientos.visibility = View.VISIBLE
+    }
+
+    fun CambiarTextoBoton(texto: String) {
+        btnAgregarTratamiento.text = texto
     }
 
     fun IrADetalleTratamiento(idTratamiento: String) {
@@ -86,3 +99,5 @@ class clsMisTratamientosVista : AppCompatActivity() {
         startActivity(intent)
     }
 }
+
+// Lógica: muestra la lista de tratamientos por pestaña y, abajo del botón, el contenedor con los tipos de brackets que aparece en lugar de la lista cuando el presentador lo indica.

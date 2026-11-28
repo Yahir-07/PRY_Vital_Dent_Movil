@@ -67,7 +67,6 @@
         <!-- 06. Tratamientos -->
         <activity android:name=".Vista.clsMisTratamientosVista" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".Vista.clsAvanceTratamientoVista" android:exported="false" android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".Vista.clsTipoBracketsVista" android:exported="false" android:windowSoftInputMode="adjustResize" />
 
         <!-- 07. Doctores y Contacto -->
         <activity android:name=".Vista.clsPerfilDoctorVista" android:exported="false" android:windowSoftInputMode="adjustResize" />

@@ -140,7 +140,8 @@
                     android:maxLength="5" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Estos dos se llenan solos con el CP -->
+            <!-- Estos dos se llenan solos con el CP. No se pueden escribir (focusable=false),
+                 pero NO están desactivados (enabled=false los pintaba gris como si fueran pista) -->
             <TextView
                 style="@style/VitalDent.Texto.Etiqueta"
                 android:layout_width="wrap_content"
@@ -158,9 +159,12 @@
                     android:id="@+id/etMunicipio"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:enabled="false"
+                    android:cursorVisible="false"
+                    android:focusable="false"
                     android:importantForAutofill="no"
-                    android:inputType="none" />
+                    android:inputType="none"
+                    android:longClickable="false"
+                    android:textColor="@color/vd_texto_primario" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
@@ -180,9 +184,12 @@
                     android:id="@+id/etEstado"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:enabled="false"
+                    android:cursorVisible="false"
+                    android:focusable="false"
                     android:importantForAutofill="no"
-                    android:inputType="none" />
+                    android:inputType="none"
+                    android:longClickable="false"
+                    android:textColor="@color/vd_texto_primario" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Lista de colonias del CP -->
