@@ -316,12 +316,15 @@
     <string name="brackets_ceramicos_etiqueta">Apariencia discreta</string>
     <string name="brackets_ceramicos_nombre">Brackets cerámicos</string>
     <string name="brackets_ceramicos_descripcion">Piezas de tono similar al dental en la parte externa.</string>
+    <string name="brackets_ceramicos_caracteristicas">• Material cerámico que casi no se mancha\n• Se notan menos que los metálicos</string>
     <string name="brackets_zafiro_etiqueta">Piezas transparentes</string>
     <string name="brackets_zafiro_nombre">Brackets de zafiro</string>
     <string name="brackets_zafiro_descripcion">Piezas transparentes fijadas en la superficie del diente.</string>
+    <string name="brackets_zafiro_caracteristicas">• Cristal de zafiro casi invisible\n• Muy resistentes y no cambian de color</string>
     <string name="brackets_autoligables_etiqueta">Mecanismo integrado</string>
     <string name="brackets_autoligables_nombre">Brackets autoligables</string>
     <string name="brackets_autoligables_descripcion">Un mecanismo sujeta el arco sin ligaduras elásticas.</string>
+    <string name="brackets_autoligables_caracteristicas">• Menos fricción en el arco\n• Citas de ajuste más rápidas</string>
 
     <!-- ===== 19b · Sesión por terminar ===== -->
     <string name="sesion_por_terminar_titulo">Tu sesión está por terminar</string>

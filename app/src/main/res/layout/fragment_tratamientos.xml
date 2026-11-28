@@ -38,53 +38,68 @@
             android:text="@string/tab_finalizados" />
     </com.google.android.material.tabs.TabLayout>
 
-    <!-- Botón "Agregar tratamiento": abre Tipos de brackets para pedir una valoración -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnAgregarTratamiento"
-        style="@style/VitalDent.Boton.Primario"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/vd_margen_pantalla"
-        android:layout_marginTop="@dimen/vd_espacio_m"
-        android:layout_marginEnd="@dimen/vd_margen_pantalla"
-        android:text="@string/accion_agregar_tratamiento"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tlTratamientos" />
-
-    <!-- Lista + aviso en cadena vertical: el aviso queda justo debajo de la lista -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvTratamientos"
+    <!-- Todo lo de abajo de las pestañas se desliza junto: botón, aviso y (lista o brackets) -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsvTratamientos"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:paddingStart="@dimen/vd_margen_pantalla"
-        android:paddingTop="@dimen/vd_espacio_m"
-        android:paddingEnd="@dimen/vd_margen_pantalla"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_constrainedHeight="true"
-        app:layout_constraintBottom_toTopOf="@+id/tvAvisoTratamientos"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnAgregarTratamiento"
-        app:layout_constraintVertical_bias="0"
-        app:layout_constraintVertical_chainStyle="packed"
-        tools:itemCount="3"
-        tools:listitem="@layout/item_tratamiento" />
-
-    <TextView
-        android:id="@+id/tvAvisoTratamientos"
-        style="@style/VitalDent.Aviso"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/vd_margen_pantalla"
-        android:layout_marginEnd="@dimen/vd_margen_pantalla"
-        android:layout_marginBottom="@dimen/vd_espacio_m"
-        android:text="@string/tratamientos_aviso"
         app:layout_constraintBottom_toTopOf="@+id/divNavegacion"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/rvTratamientos" />
+        app:layout_constraintTop_toBottomOf="@+id/tlTratamientos">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/vd_espacio_m">
+
+            <!-- "Agregar tratamiento" cambia entre la lista y los tipos de brackets -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAgregarTratamiento"
+                style="@style/VitalDent.Boton.Primario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/vd_margen_pantalla"
+                android:layout_marginTop="@dimen/vd_espacio_m"
+                android:layout_marginEnd="@dimen/vd_margen_pantalla"
+                android:text="@string/accion_agregar_tratamiento" />
+
+            <TextView
+                android:id="@+id/tvAvisoTratamientos"
+                style="@style/VitalDent.Aviso"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/vd_margen_pantalla"
+                android:layout_marginTop="@dimen/vd_espacio_m"
+                android:layout_marginEnd="@dimen/vd_margen_pantalla"
+                android:text="@string/tratamientos_aviso" />
+
+            <!-- Contenedor de Tipos de brackets: aquí adentro vive el Fragment clsTipoBracketsVista.
+                 Empieza oculto; el presentador decide cuándo se muestra en lugar de la lista. -->
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/fcvTiposBrackets"
+                android:name="com.example.pry_vital_dent_movil.Vista.clsTipoBracketsVista"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/vd_espacio_m"
+                android:visibility="gone" />
+
+            <!-- nestedScrollingEnabled=false: la lista no hace scroll propio, se desliza con toda la pantalla -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvTratamientos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingStart="@dimen/vd_margen_pantalla"
+                android:paddingTop="@dimen/vd_espacio_m"
+                android:paddingEnd="@dimen/vd_margen_pantalla"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_tratamiento" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
     <!-- Barra de navegación inferior -->
     <com.google.android.material.divider.MaterialDivider

@@ -6,7 +6,8 @@ import com.example.pry_vital_dent_movil.Modelo.clsImagenesModelo
 
 class clsTipoBracketsPresentador(private val vista: clsTipoBracketsVista) {
 
-    private val modelo = clsTipoBracketsModelo(vista)
+    // La vista ahora es un Fragment; requireContext() le da al modelo la pantalla donde vive
+    private val modelo = clsTipoBracketsModelo(vista.requireContext())
 
     fun ClickVerCaracteristicas(estaOculto: Boolean): Boolean {
         return !estaOculto
