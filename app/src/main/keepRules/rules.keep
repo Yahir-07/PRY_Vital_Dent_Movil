@@ -10,3 +10,61 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+
+# =====================================================================
+#  Reglas de Vital Dent (R8 / ofuscación del APK release)
+# =====================================================================
+
+# --- Atributos que necesitan Retrofit y Gson para leer los genéricos ---
+-keepattributes Signature, InnerClasses, EnclosingMethod
+-keepattributes RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations, AnnotationDefault
+-keepattributes Exceptions
+
+# Números de línea para poder leer los errores de la versión ofuscada
+-keepattributes SourceFile, LineNumberTable
+-renamesourcefileattribute SourceFile
+
+# --- MODELOS QUE VIAJAN COMO JSON (lo más importante) ---
+# Gson usa el NOMBRE de cada campo ("exito", "mensaje", "datos"...).
+# Si R8 los renombra, los datos llegan vacíos o la app se cierra.
+-keep class com.example.pry_vital_dent_movil.Modelo.Respuesta* { *; }
+-keep class com.example.pry_vital_dent_movil.Modelo.Solicitud* { *; }
+-keep class com.example.pry_vital_dent_movil.Modelo.Datos* { *; }
+-keep class com.example.pry_vital_dent_movil.Modelo.Data* { *; }
+
+# --- Interfaz de las APIs (ApiService) ---
+-keep,allowobfuscation interface com.example.pry_vital_dent_movil.InterfaceAPI.ApiService
+-keepclassmembers,allowshrinking,allowobfuscation interface * {
+    @retrofit2.http.* <methods>;
+}
+
+# --- Retrofit / OkHttp ---
+-keep,allowobfuscation,allowshrinking interface retrofit2.Call
+-keep,allowobfuscation,allowshrinking class retrofit2.Response
+-keep,allowobfuscation,allowshrinking class kotlin.coroutines.Continuation
+-dontwarn retrofit2.**
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn javax.annotation.**
+-dontwarn org.codehaus.mojo.animal_sniffer.**
+
+# --- Gson (incluye el TypeToken que usa clsImagenesModelo) ---
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+-dontwarn com.google.gson.**
+
+# --- Firebase (notificaciones) ---
+-keep class com.example.pry_vital_dent_movil.Vista.MyFirebaseMessagingService { *; }
+-dontwarn com.google.firebase.**
+-dontwarn com.google.android.gms.**
+
+# --- Glide (miniaturas) ---
+-keep public class * implements com.bumptech.glide.module.GlideModule
+-keep class * extends com.bumptech.glide.module.AppGlideModule { <init>(...); }
+-dontwarn com.bumptech.glide.**
+
+# --- Media3 / ExoPlayer y Biometría: traen sus propias reglas ---
+-dontwarn androidx.media3.**
