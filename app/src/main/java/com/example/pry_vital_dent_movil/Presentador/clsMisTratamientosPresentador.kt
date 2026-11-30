@@ -8,10 +8,8 @@ class clsMisTratamientosPresentador(private val vista: clsMisTratamientosVista) 
 
     private val modelo = clsMisTratamientosModelo(vista)
 
-    // true = en la pestaña actual hay tratamientos en la lista
     private var hayTratamientos = false
 
-    // true = abajo del botón se están viendo los tipos de brackets (en lugar de la lista)
     private var seVenBrackets = false
 
     fun CargarTratamientosEnCurso() {

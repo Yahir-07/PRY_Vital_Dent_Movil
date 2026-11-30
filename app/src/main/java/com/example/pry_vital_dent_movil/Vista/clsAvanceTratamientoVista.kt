@@ -31,6 +31,8 @@ class clsAvanceTratamientoVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.fragment_detalle_tratamiento)
+        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
+        findViewById<MaterialToolbar>(R.id.tbDetalleTratamiento).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbDetalleTratamiento = findViewById(R.id.tbDetalleTratamiento)
         tvPorcentajeAvance = findViewById(R.id.tvPorcentajeAvance)

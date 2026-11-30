@@ -29,6 +29,8 @@ class clsContactoVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_contacto_horario)
+        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
+        findViewById<MaterialToolbar>(R.id.tbContactoHorario).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbContactoHorario = findViewById(R.id.tbContactoHorario)
         cvDireccion = findViewById(R.id.cvDireccion)
@@ -78,8 +80,9 @@ class clsContactoVista : AppCompatActivity() {
     }
 
     fun RealizarLlamadaConsultorio() {
-        Toast.makeText(this, "Iniciando llamada...", Toast.LENGTH_SHORT).show()
-        // const intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:7769961020"))
-        // startActivity(intent)
+        val numero = tvTelefonoValor.text.toString().filter { it.isDigit() }
+            .ifEmpty { "7718589855" }
+        val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$numero"))
+        startActivity(intent)
     }
 }

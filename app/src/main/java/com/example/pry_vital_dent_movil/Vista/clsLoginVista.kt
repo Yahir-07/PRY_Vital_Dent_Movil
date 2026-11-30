@@ -29,6 +29,8 @@ class clsLoginVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_iniciar_sesion)
+        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
+        findViewById<MaterialToolbar>(R.id.tbIniciarSesion).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         findViewById<MaterialToolbar>(R.id.tbIniciarSesion).mostrarLogo()
         tvErrorCredenciales = findViewById(R.id.tvErrorCredenciales)

@@ -33,6 +33,8 @@ class clsCambiarContrasenaVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_cambiar_contrasena)
+        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
+        findViewById<MaterialToolbar>(R.id.tbCambiarContrasena).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbCambiarContrasena = findViewById(R.id.tbCambiarContrasena)
         tilContrasenaActual = findViewById(R.id.tilContrasenaActual)
