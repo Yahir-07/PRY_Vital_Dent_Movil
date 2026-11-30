@@ -1,6 +1,7 @@
 package com.example.pry_vital_dent_movil.Vista
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.TextView
 import android.widget.Toast
@@ -39,6 +40,8 @@ class clsPerfilDoctorVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_perfil_doctor)
+        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
+        findViewById<MaterialToolbar>(R.id.tbPerfilDoctor).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbPerfilDoctor = findViewById(R.id.tbPerfilDoctor)
         cvPerfilDoctor = findViewById(R.id.cvPerfilDoctor)
@@ -94,8 +97,8 @@ class clsPerfilDoctorVista : AppCompatActivity() {
         intent.putExtra(clsAgendarCitaVista.EXTRA_ID_DOCTOR, idDoctor)
         startActivity(intent)
     }
-
     fun LlamarConsultorio() {
-        Toast.makeText(this, "Iniciando llamada al consultorio...", Toast.LENGTH_SHORT).show()
+        val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:7718589855"))
+        startActivity(intent)
     }
 }

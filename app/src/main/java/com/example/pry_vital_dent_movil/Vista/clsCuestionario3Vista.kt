@@ -1,5 +1,6 @@
 package com.example.pry_vital_dent_movil.Vista
 
+import com.google.android.material.appbar.MaterialToolbar
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
@@ -27,6 +28,8 @@ class clsCuestionario3Vista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_contacto_emergencia)
+        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
+        findViewById<MaterialToolbar>(R.id.tbContactoEmergencia).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         etNombreContacto = findViewById(R.id.etNombreContacto)
         actvParentesco = findViewById(R.id.actvParentesco)

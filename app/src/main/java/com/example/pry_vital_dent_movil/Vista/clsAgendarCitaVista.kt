@@ -41,6 +41,8 @@ class clsAgendarCitaVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_agendar_cita)
+        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
+        findViewById<MaterialToolbar>(R.id.tbAgendarCita).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbAgendarCita = findViewById(R.id.tbAgendarCita)
         calCita = findViewById(R.id.calCita)

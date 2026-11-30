@@ -28,6 +28,8 @@ class clsRegistroVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_crear_cuenta)
+        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
+        findViewById<MaterialToolbar>(R.id.tbCrearCuenta).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         findViewById<MaterialToolbar>(R.id.tbCrearCuenta).mostrarLogo()
         etNombreUsuario = findViewById(R.id.etNombreUsuario)

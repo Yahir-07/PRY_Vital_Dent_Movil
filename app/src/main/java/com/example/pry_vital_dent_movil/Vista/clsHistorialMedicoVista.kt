@@ -33,6 +33,8 @@ class clsHistorialMedicoVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.fragment_historial_medico)
+        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
+        findViewById<MaterialToolbar>(R.id.tbHistorialMedico).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbHistorialMedico = findViewById(R.id.tbHistorialMedico)
         tvAvisoSoloLectura = findViewById(R.id.tvAvisoSoloLectura)

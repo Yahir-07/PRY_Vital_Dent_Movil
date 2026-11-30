@@ -11,6 +11,8 @@ object clsValidarContrasena {
             return "La contraseña debe tener al menos una minúscula"
         if (!contrasena.any { it.isDigit() })
             return "La contraseña debe tener al menos un número"
+        if (!contrasena.any { !it.isLetterOrDigit() })
+            return "La contraseña debe tener al menos un carácter especial (ej. @, #, $, !)"
         return null
     }
 }

@@ -57,6 +57,8 @@ class clsRealizarPagoVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_realizar_pago)
+        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
+        findViewById<MaterialToolbar>(R.id.tbRealizarPago).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbRealizarPago = findViewById(R.id.tbRealizarPago)
         tilTratamientoPago = findViewById(R.id.tilTratamientoPago)
