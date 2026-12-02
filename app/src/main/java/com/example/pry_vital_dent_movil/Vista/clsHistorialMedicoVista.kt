@@ -33,7 +33,6 @@ class clsHistorialMedicoVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.fragment_historial_medico)
-        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
         findViewById<MaterialToolbar>(R.id.tbHistorialMedico).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbHistorialMedico = findViewById(R.id.tbHistorialMedico)
@@ -58,7 +57,6 @@ class clsHistorialMedicoVista : AppCompatActivity() {
         presentador = clsHistorialMedicoPresentador(this)
         presentador.CargarDatosIniciales()
 
-        // Configuración de los filtros por ChipGroup
         cgFiltrosHistorial.setOnCheckedChangeListener { _, checkedId ->
             when (checkedId) {
                 R.id.chipFiltroTodo -> presentador.FiltrarHistorial("Todo")
@@ -84,14 +82,12 @@ class clsHistorialMedicoVista : AppCompatActivity() {
         historialAdaptador.actualizarLista(lista)
     }
 
-    // Abre la pantalla 12b con el id que tocó el paciente (Q12, R5...)
     fun IrADetalleHistorial(idHistorial: String) {
         val intent = Intent(this, clsDetalleHistorialVista::class.java)
         intent.putExtra(clsDetalleHistorialVista.EXTRA_ID_HISTORIAL, idHistorial)
         startActivity(intent)
     }
 
-    // ---------- Aviso de abajo ----------
 
     fun MostrarAviso(mensaje: String) {
         tvAviso.text = mensaje
@@ -100,7 +96,6 @@ class clsHistorialMedicoVista : AppCompatActivity() {
         tvAviso.visibility = View.VISIBLE
     }
 
-    // El mismo aviso pero en rojo, para cuando algo falla al cargar
     fun MostrarAvisoError(mensaje: String) {
         tvAviso.text = mensaje
         tvAviso.setBackgroundResource(R.drawable.bg_aviso_error)

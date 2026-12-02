@@ -12,8 +12,6 @@ class clsPerfilPacientePresentador(private val vista: clsPerfilPacienteVista) {
     private val modelo = clsPerfilPacienteModelo(vista)
     private val camara = clsCamaraModelo(vista)
     private var subiendoFoto = false
-
-    // Se guardan para mandarlos a Editar
     private var datosActuales: DatosPerfil? = null
 
     fun CargarPerfil() {
@@ -22,8 +20,6 @@ class clsPerfilPacientePresentador(private val vista: clsPerfilPacienteVista) {
             if (foto != null) vista.MostrarFoto(foto)
         }
     }
-
-    // También se llama al regresar de Editar
     fun RecargarDatos() {
         modelo.ObtenerDatosPerfil { datos, mensaje, huellaActiva ->
             if (datos != null) {
@@ -36,8 +32,6 @@ class clsPerfilPacientePresentador(private val vista: clsPerfilPacienteVista) {
         }
     }
 
-    // ---------- Editar datos de contacto (HIS-02) ----------
-
     fun ClickEditarContacto() {
         val datos = datosActuales
         if (datos == null) {
@@ -47,7 +41,6 @@ class clsPerfilPacientePresentador(private val vista: clsPerfilPacienteVista) {
         vista.IrAEditarContacto(datos.telefono, datos.correo, datos.domicilio)
     }
 
-    // ---------- Cámara: foto de perfil (ACC-08) ----------
 
     fun ClickTomarFoto() {
         if (subiendoFoto) return
@@ -56,7 +49,6 @@ class clsPerfilPacientePresentador(private val vista: clsPerfilPacienteVista) {
                 vista.MostrarMensaje("Este celular no tiene cámara")
             vista.PermisoCamaraConcedido() ->
                 vista.AbrirCamara(camara.CrearArchivoParaFoto())
-            // Ya lo negó una vez: se explica para qué es antes de volver a pedirlo
             vista.DebeExplicarPermisoCamara() ->
                 vista.MostrarExplicacionPermisoCamara()
             else ->
@@ -71,14 +63,13 @@ class clsPerfilPacientePresentador(private val vista: clsPerfilPacienteVista) {
     fun ResultadoPermisoCamara(concedido: Boolean) {
         when {
             concedido -> vista.AbrirCamara(camara.CrearArchivoParaFoto())
-            // Marcó "No volver a preguntar": solo se puede activar desde Ajustes
             !vista.DebeExplicarPermisoCamara() -> vista.MostrarDialogoAjustesCamara()
             else -> vista.MostrarMensaje("Sin permiso de cámara no se puede tomar la foto")
         }
     }
 
     fun ResultadoFotoTomada(tomada: Boolean, uri: Uri?) {
-        if (!tomada || uri == null) return // canceló la cámara: no se cambia nada
+        if (!tomada || uri == null) return
         subiendoFoto = true
         vista.MostrarSubiendoFoto(true)
         camara.PrepararFoto(uri) { foto ->
@@ -113,7 +104,6 @@ class clsPerfilPacientePresentador(private val vista: clsPerfilPacienteVista) {
             GuardarEstadoHuella(false)
             return
         }
-        // Para activarla, el celular debe tener huella o rostro y el paciente debe confirmarla
         if (!vista.BiometriaDisponible()) {
             vista.MarcarSwitchHuella(false)
             vista.MostrarMensaje(vista.MotivoBiometriaNoDisponible())
@@ -140,15 +130,15 @@ class clsPerfilPacientePresentador(private val vista: clsPerfilPacienteVista) {
     }
 
     fun ClickCambiarContrasena() {
-        vista.IrACambiarContrasena() // Pantalla 18
+        vista.IrACambiarContrasena()
     }
 
     fun ClickNuestrosDoctores() {
-        vista.IrANuestrosDoctores() // Pantalla 20
+        vista.IrANuestrosDoctores()
     }
 
     fun ClickContactoHorario() {
-        vista.IrAContactoHorario() // Pantalla 22
+        vista.IrAContactoHorario()
     }
 
     fun ClickCerrarSesion() {

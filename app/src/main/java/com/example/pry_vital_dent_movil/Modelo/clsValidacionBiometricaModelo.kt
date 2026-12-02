@@ -3,8 +3,6 @@ package com.example.pry_vital_dent_movil.Modelo
 import android.content.Context
 import com.example.pry_vital_dent_movil.R
 
-// PAG-03: la lectura real de la huella la hace Android con clsBiometria (desde la vista).
-// Aquí quedan los textos que se le muestran al paciente.
 class clsValidacionBiometricaModelo(private val contexto: Context) {
 
     fun MensajeHuellaReconocida(): String = "Huella reconocida con éxito"

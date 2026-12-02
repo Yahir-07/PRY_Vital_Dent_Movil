@@ -15,7 +15,6 @@ import com.google.android.material.card.MaterialCardView
 class clsDetalleHistorialVista : AppCompatActivity() {
 
     companion object {
-        // El id del historial que tocó el paciente, por ejemplo "Q12" (consulta) o "R5" (receta)
         const val EXTRA_ID_HISTORIAL = "ID_HISTORIAL"
     }
 
@@ -60,10 +59,8 @@ class clsDetalleHistorialVista : AppCompatActivity() {
         tvSinReceta = findViewById(R.id.tvSinReceta)
         tvFirmaDoctor = findViewById(R.id.tvFirmaDoctor)
 
-        // La flecha de arriba regresa al historial
         tbDetalleHistorial.setNavigationOnClickListener { finish() }
 
-        // El historial manda el id con putExtra; si por algo no llega, se manda vacío
         val idHistorial = intent.getStringExtra(EXTRA_ID_HISTORIAL) ?: ""
 
         presentador = clsDetalleHistorialPresentador(this)
@@ -74,8 +71,6 @@ class clsDetalleHistorialVista : AppCompatActivity() {
         ivLogoReceta.cargarImagen(urlLogo, R.drawable.img_logo_vital_dent)
     }
 
-    // La fecha va arriba en el encabezado y también en el membrete de la receta.
-    // Aquí es donde se enseña la hoja, porque ya llegaron los datos.
     fun MostrarFecha(fecha: String) {
         tbDetalleHistorial.subtitle = fecha
         tvFechaReceta.text = fecha
@@ -99,12 +94,10 @@ class clsDetalleHistorialVista : AppCompatActivity() {
         llFilaSeguimiento.visibility = View.GONE
     }
 
-    // Se borran los renglones que hubiera antes de agregar los nuevos
     fun LimpiarMedicamentos() {
         llMedicamentos.removeAllViews()
     }
 
-    // Agrega un renglón (item_medicamento.xml) con el nombre y la forma de tomarlo
     fun AgregarMedicamento(nombre: String, indicacion: String) {
         val renglon = LayoutInflater.from(this).inflate(R.layout.item_medicamento, llMedicamentos, false)
 
@@ -114,7 +107,6 @@ class clsDetalleHistorialVista : AppCompatActivity() {
         tvNombre.text = nombre
         tvIndicacion.text = indicacion
 
-        // Si no hay dosis, frecuencia ni duración, se esconde esa línea
         if (indicacion.isBlank()) {
             tvIndicacion.visibility = View.GONE
         }
@@ -145,7 +137,6 @@ class clsDetalleHistorialVista : AppCompatActivity() {
         tvFirmaDoctor.text = doctor
     }
 
-    // Aviso rojo de arriba, para cuando no se pudo cargar la consulta
     fun MostrarError(mensaje: String) {
         tvAvisoError.text = mensaje
         tvAvisoError.visibility = View.VISIBLE
@@ -153,4 +144,3 @@ class clsDetalleHistorialVista : AppCompatActivity() {
     }
 }
 
-// Lógica: recibe el id que mandó el historial, se lo pasa al presentador y va llenando la hoja de la receta con lo que él le indica; si algo falla enseña el aviso rojo.

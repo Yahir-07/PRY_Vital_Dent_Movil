@@ -19,7 +19,6 @@ import com.google.android.material.appbar.MaterialToolbar
 class clsPerfilDoctorVista : AppCompatActivity() {
 
     companion object {
-        // Id del doctor que se abre desde "Nuestros doctores" (vacío = el primero)
         const val EXTRA_ID_DOCTOR = "ID_DOCTOR"
     }
 
@@ -40,7 +39,6 @@ class clsPerfilDoctorVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_perfil_doctor)
-        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
         findViewById<MaterialToolbar>(R.id.tbPerfilDoctor).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbPerfilDoctor = findViewById(R.id.tbPerfilDoctor)
@@ -55,14 +53,12 @@ class clsPerfilDoctorVista : AppCompatActivity() {
         btnLlamarConsultorio = findViewById(R.id.btnLlamarConsultorio)
         rvOtrosDoctores = findViewById(R.id.rvOtrosDoctores)
 
-        // 1. PRIMERO inicializamos el adaptador y lo asignamos al RecyclerView
         doctorCompactoAdaptador = DoctorCompactoAdaptador(emptyList()) { doctorSeleccionado ->
             presentador.SeleccionarOtroDoctor(doctorSeleccionado)
         }
         rvOtrosDoctores.layoutManager = LinearLayoutManager(this)
         rvOtrosDoctores.adapter = doctorCompactoAdaptador
 
-        // 2. HASTA DESPUÉS inicializamos el presentador y cargamos los datos
         presentador = clsPerfilDoctorPresentador(this)
         presentador.CargarDatosDoctor(intent.getStringExtra(EXTRA_ID_DOCTOR) ?: "")
 

@@ -30,7 +30,6 @@ class clsRecuperarContrasenaVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_recuperar_contrasena)
-        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
         findViewById<MaterialToolbar>(R.id.tbRecuperarContrasena).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         findViewById<MaterialToolbar>(R.id.tbRecuperarContrasena).mostrarLogo()

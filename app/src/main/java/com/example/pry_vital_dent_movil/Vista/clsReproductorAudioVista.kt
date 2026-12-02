@@ -22,8 +22,6 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.progressindicator.CircularProgressIndicator
 
-// 4.2 · Reproductor de audio en streaming desde el hosting (MediaPlayer)
-// con play/pausa, barra de progreso, tiempo actual/total y saltos de 10 segundos.
 class clsReproductorAudioVista : AppCompatActivity() {
 
     private lateinit var presentador: clsReproductorAudioPresentador
@@ -46,7 +44,6 @@ class clsReproductorAudioVista : AppCompatActivity() {
     private var preparado = false
     private var usuarioArrastrando = false
 
-    // Actualiza la barra de progreso cada medio segundo mientras suena
     private val manejador = Handler(Looper.getMainLooper())
     private val actualizarBarra = object : Runnable {
         override fun run() {
@@ -112,7 +109,6 @@ class clsReproductorAudioVista : AppCompatActivity() {
         )
     }
 
-    // El reproductor se crea al mostrarse la pantalla y se libera al ocultarse
     override fun onStart() {
         super.onStart()
         if (urlAudio.isNotEmpty()) CrearReproductor()
@@ -154,7 +150,7 @@ class clsReproductorAudioVista : AppCompatActivity() {
 
         try {
             nuevo.setDataSource(urlAudio)
-            nuevo.prepareAsync() // carga el stream en segundo plano
+            nuevo.prepareAsync()
             reproductor = nuevo
         } catch (e: Exception) {
             nuevo.release()
@@ -171,13 +167,11 @@ class clsReproductorAudioVista : AppCompatActivity() {
         preparado = false
     }
 
-    // ---------- Métodos que usa el Presentador ----------
 
     fun MostrarDatos(titulo: String, descripcion: String, urlMiniatura: String) {
         tvTituloAudio.text = titulo
         tvDescripcionAudio.text = descripcion
 
-        // 4.1 · Portada remota con Glide
         Glide.with(this)
             .load(urlMiniatura.ifBlank { null })
             .diskCacheStrategy(DiskCacheStrategy.ALL)

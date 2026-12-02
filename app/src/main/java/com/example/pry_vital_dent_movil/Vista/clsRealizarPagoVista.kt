@@ -24,7 +24,6 @@ import com.google.android.material.appbar.MaterialToolbar
 class clsRealizarPagoVista : AppCompatActivity() {
 
     companion object {
-        // Texto que se muestra en la validación de huella (clsValidacionBiometricaVista)
         const val EXTRA_RESUMEN_PAGO = "RESUMEN_PAGO"
         private const val ESTADO_ESPERANDO_MP = "ESPERANDO_MERCADO_PAGO"
     }
@@ -46,10 +45,9 @@ class clsRealizarPagoVista : AppCompatActivity() {
     private lateinit var tvNotaHuella: TextView
 
     private var textoBotonPagar = ""
-    private var esperandoMercadoPago = false   // se abrió Mercado Pago y falta saber cómo terminó
+    private var esperandoMercadoPago = false
     private var referenciaDelEnlace: String? = null
 
-    // PAG-03 (Gustavo): la validación de huella regresa RESULT_OK si se aprobó
     private val validarHuella = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { resultado ->
         presentador.ResultadoValidacionBiometrica(resultado.resultCode == Activity.RESULT_OK)
     }
@@ -57,7 +55,6 @@ class clsRealizarPagoVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_realizar_pago)
-        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
         findViewById<MaterialToolbar>(R.id.tbRealizarPago).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbRealizarPago = findViewById(R.id.tbRealizarPago)
@@ -83,7 +80,6 @@ class clsRealizarPagoVista : AppCompatActivity() {
 
         presentador = clsRealizarPagoPresentador(this)
 
-        // Mercado Pago es el único medio (ahí el paciente elige tarjeta de crédito o débito)
         rbMercadoPago.isChecked = true
         rbMercadoPago.setOnClickListener { rbMercadoPago.isChecked = true }
 
@@ -104,7 +100,6 @@ class clsRealizarPagoVista : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Regresó de Mercado Pago (por el botón "Volver a Vital Dent" o con el botón Atrás)
         val referencia = referenciaDelEnlace
         if (referencia != null || esperandoMercadoPago) {
             referenciaDelEnlace = null
@@ -112,7 +107,6 @@ class clsRealizarPagoVista : AppCompatActivity() {
         }
     }
 
-    // La pantalla ya estaba abierta y llega el enlace vitaldent://pago?referencia=...
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -127,7 +121,6 @@ class clsRealizarPagoVista : AppCompatActivity() {
     private fun LeerReferencia(intent: Intent?): String? =
         intent?.data?.getQueryParameter("referencia")
 
-    // ---------- Métodos que usa el presentador ----------
 
     fun MostrarOpciones(opciones: List<String>) {
         actvTratamientoPago.setSimpleItems(opciones.toTypedArray())
@@ -184,7 +177,6 @@ class clsRealizarPagoVista : AppCompatActivity() {
         validarHuella.launch(intent)
     }
 
-    // Abre la página segura de Mercado Pago en el navegador (ahí se escriben los datos de la tarjeta)
     fun AbrirMercadoPago(urlPago: String) {
         esperandoMercadoPago = true
         try {

@@ -11,22 +11,21 @@ class clsAgendarCitaPresentador(private val vista: clsAgendarCitaVista) {
 
     private var fechaSeleccionada: String = ""
     private var horaSeleccionada: String = ""
-    private var idDoctor: String = "" // vacío = cualquier doctor libre
+    private var idDoctor: String = ""
 
-    // Cuando se llega desde el perfil de un doctor ("Agendar con este doctor")
     fun AsignarDoctor(idDoctorElegido: String) {
         idDoctor = idDoctorElegido
     }
 
     fun SeleccionarFecha(fecha: String) {
         fechaSeleccionada = fecha
-        horaSeleccionada = "" // al cambiar de día hay que volver a elegir hora
+        horaSeleccionada = ""
         vista.MostrarFechaSeleccionada(fecha)
 
         modelo.ObtenerHorasDisponibles(fecha, idDoctor) { exito, mensaje, listaHoras ->
             vista.MostrarHorariosDisponibles(listaHoras)
             if (!exito || listaHoras.isEmpty()) {
-                vista.MostrarMensaje(mensaje) // ej. "El consultorio está cerrado ese día"
+                vista.MostrarMensaje(mensaje)
             } else if (listaHoras.none { it.isDisponible }) {
                 vista.MostrarMensaje("Ya no hay horarios libres ese día, elige otra fecha")
             }
@@ -35,7 +34,6 @@ class clsAgendarCitaPresentador(private val vista: clsAgendarCitaVista) {
 
     fun SeleccionarHora(hora: DataHora) {
         if (hora.isDisponible) {
-            // "valor" es la hora en formato 24 h ("16:00") que espera la API
             horaSeleccionada = hora.valor.ifEmpty { hora.hora }
             vista.MostrarMensaje("Hora seleccionada: ${hora.hora}")
         } else {
@@ -62,7 +60,6 @@ class clsAgendarCitaPresentador(private val vista: clsAgendarCitaVista) {
             if (exito) {
                 vista.IrACofirmacionCita()
             } else {
-                // Puede que alguien más ganó el horario: recargamos las horas del día
                 SeleccionarFecha(fechaSeleccionada)
             }
         }

@@ -7,7 +7,6 @@ import java.util.Locale
 
 class clsCuestionario1Modelo(private val contexto: Context) {
 
-    // Guarda el paso 1 en memoria; se envía al servidor al finalizar el paso 3
     fun GuardarDatosPaso1(
         nombre: String, apPaterno: String, apMaterno: String,
         fechaNac: String, sexo: String, telefono: String,
@@ -26,17 +25,14 @@ class clsCuestionario1Modelo(private val contexto: Context) {
         }
 
         val datos = clsRegistroTemporal
-        // pacientes.nombre es una sola columna: nombre(s) + apellidos
         datos.nombre = listOf(nombre, apPaterno, apMaterno).filter { it.isNotEmpty() }.joinToString(" ")
         datos.telefono = telefono
         datos.fechaNacimiento = fechaIso
-        // pacientes.sexo es enum('F','M','otro'); "Prefiero no decir" se guarda vacío (NULL)
         datos.sexo = when (sexo) {
             "Mujer" -> "F"
             "Hombre" -> "M"
             else -> ""
         }
-        // pacientes.domicilio es una sola columna de 200 caracteres
         datos.domicilio = listOf(
             calle,
             domicilio,
@@ -48,7 +44,6 @@ class clsCuestionario1Modelo(private val contexto: Context) {
         alTerminar(true, "Datos guardados correctamente")
     }
 
-    // "dd/MM/yyyy" (como lo muestra el calendario) -> "yyyy-MM-dd" (como lo guarda MySQL)
     private fun ConvertirFecha(texto: String): String? {
         val entrada = SimpleDateFormat("dd/MM/yyyy", Locale.US).apply { isLenient = false }
         val salida = SimpleDateFormat("yyyy-MM-dd", Locale.US)

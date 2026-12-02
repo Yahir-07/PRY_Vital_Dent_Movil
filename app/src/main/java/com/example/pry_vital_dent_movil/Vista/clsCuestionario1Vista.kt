@@ -62,15 +62,12 @@ class clsCuestionario1Vista : AppCompatActivity() {
 
         presentador = clsCuestionario1Presentador(this)
 
-        // Se rellena con el "Nombre completo" que escribió en Crear cuenta (se puede corregir)
         intent.getStringExtra(clsRegistroVista.EXTRA_NOMBRE)?.let { presentador.PrellenarNombre(it) }
 
-        // Cada que cambia el CP se le avisa al presentador, él decide cuándo buscar
         etCodigoPostal.doAfterTextChanged { texto ->
             presentador.CodigoPostalCambio(texto.toString().trim())
         }
 
-        // Para que la lista de colonias se abra con solo tocar
         etLocalidad.setOnClickListener {
             etLocalidad.showDropDown()
         }
@@ -113,7 +110,6 @@ class clsCuestionario1Vista : AppCompatActivity() {
         camposObligatorios.values.forEach { it.error = null }
     }
 
-    // ---------- Código postal (SEPOMEX) ----------
 
     fun CodigoPostalEscrito(): String = etCodigoPostal.text.toString().trim()
 
@@ -122,7 +118,6 @@ class clsCuestionario1Vista : AppCompatActivity() {
         tilCodigoPostal.helperText = if (buscando) "Buscando tu código postal…" else null
     }
 
-    // Pone el municipio y estado, y carga las colonias en la lista. Si solo hay una, la elige sola.
     fun MostrarDatosCodigoPostal(datosDomicilio: String, colonias: List<String>) {
         etDatosDomicilio.setText(datosDomicilio)
         etLocalidad.setSimpleItems(colonias.toTypedArray())
@@ -132,7 +127,6 @@ class clsCuestionario1Vista : AppCompatActivity() {
         }
     }
 
-    // Borra lo que se llenó solo, para que no se quede el municipio de otro CP
     fun LimpiarDatosDomicilio() {
         etDatosDomicilio.setText("")
         etLocalidad.setText("", false)

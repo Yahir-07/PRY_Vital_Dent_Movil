@@ -61,6 +61,6 @@ class clsCitaAgendadaVista : AppCompatActivity() {
     fun IrAlInicio() {
         val intent = Intent(this, clsInicioVista::class.java)
         startActivity(intent)
-        finishAffinity() // Limpia el historial para regresar al panel principal de forma limpia
+        finishAffinity()
     }
 }

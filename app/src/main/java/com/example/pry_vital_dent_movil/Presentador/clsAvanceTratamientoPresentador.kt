@@ -8,7 +8,6 @@ class clsAvanceTratamientoPresentador(private val vista: clsAvanceTratamientoVis
 
     private val modelo = clsAvanceTratamientoModelo(vista)
 
-    // idTratamiento vacío = el tratamiento en curso más reciente
     fun CargarDatosDetalle(idTratamiento: String) {
         modelo.ObtenerDetalleTratamiento(idTratamiento) { exito, mensaje, datos ->
             if (exito && datos != null) {

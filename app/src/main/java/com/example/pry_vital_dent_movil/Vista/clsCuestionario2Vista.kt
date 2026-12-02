@@ -37,7 +37,6 @@ class clsCuestionario2Vista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_datos_clinicos)
-        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
         findViewById<MaterialToolbar>(R.id.tbDatosClinicos).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         actvTipoSangre = findViewById(R.id.actvTipoSangre)

@@ -17,6 +17,6 @@ class clsNuestrosDoctoresPresentador(private val vista: clsNuestrosDoctoresVista
     }
 
     fun SeleccionarDoctor(idDoctor: String) {
-        vista.IrAPerfilDoctor(idDoctor) // Pantalla 21: Perfil del doctor
+        vista.IrAPerfilDoctor(idDoctor)
     }
 }

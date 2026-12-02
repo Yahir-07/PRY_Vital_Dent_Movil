@@ -5,9 +5,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-// Correos de citas con Brevo (APIs-VD/enviar_correo_cita.php).
-// El correo se manda "por detrás": si falla, la cita igual queda agendada
-// y al paciente no se le muestra ningún error.
+
 object clsCorreosModelo {
 
     private const val ETIQUETA = "CorreosVitalDent"

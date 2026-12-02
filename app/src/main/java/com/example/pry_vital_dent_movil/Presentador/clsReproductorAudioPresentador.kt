@@ -3,12 +3,10 @@ package com.example.pry_vital_dent_movil.Presentador
 import com.example.pry_vital_dent_movil.Modelo.clsReproductorModelo
 import com.example.pry_vital_dent_movil.Vista.clsReproductorAudioVista
 
-// 4.2 · Lógica del reproductor de audio (MediaPlayer vive en la Vista)
 class clsReproductorAudioPresentador(private val vista: clsReproductorAudioVista) {
 
     private var duracion: Long = 0L
 
-    // Se conservan cuando la app pasa a segundo plano y regresa
     var posicionGuardada: Long = 0L
         private set
     private var reproducirAlPreparar: Boolean = true
@@ -24,7 +22,6 @@ class clsReproductorAudioPresentador(private val vista: clsReproductorAudioVista
         vista.PrepararAudio(url!!.trim())
     }
 
-    // El MediaPlayer terminó de cargar el stream
     fun AudioListo(duracionMs: Long) {
         duracion = duracionMs
         vista.MostrarCarga(false)
@@ -66,13 +63,11 @@ class clsReproductorAudioPresentador(private val vista: clsReproductorAudioVista
         ActualizarProgreso(nueva)
     }
 
-    // El usuario soltó la barra de progreso
     fun ClickBuscar(posicion: Long) {
         vista.IrAPosicion(posicion)
         ActualizarProgreso(posicion)
     }
 
-    // Se llama cada medio segundo mientras suena, y al arrastrar la barra
     fun ActualizarProgreso(posicion: Long) {
         vista.MostrarProgreso(posicion.toInt(), clsReproductorModelo.FormatearTiempo(posicion))
     }

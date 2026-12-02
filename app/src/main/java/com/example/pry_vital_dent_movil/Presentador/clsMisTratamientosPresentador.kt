@@ -25,7 +25,6 @@ class clsMisTratamientosPresentador(private val vista: clsMisTratamientosVista) 
 
             hayTratamientos = lista.isNotEmpty()
 
-            // Si la API respondió bien pero no tiene tratamientos, los brackets salen solos abajo del botón
             if (exito && lista.isEmpty()) {
                 MostrarBrackets()
             } else {
@@ -54,8 +53,6 @@ class clsMisTratamientosPresentador(private val vista: clsMisTratamientosVista) 
         vista.IrADetalleTratamiento(tratamiento.idTratamiento)
     }
 
-    // El botón cambia entre la lista y los brackets.
-    // Si no hay tratamientos, los brackets se quedan (no hay lista a la cual regresar).
     fun ClickAgregarTratamiento() {
         if (seVenBrackets && hayTratamientos) {
             MostrarLista()
@@ -64,7 +61,6 @@ class clsMisTratamientosPresentador(private val vista: clsMisTratamientosVista) 
         }
     }
 
-    // Los brackets reemplazan a la lista; si hay tratamientos, el botón ofrece regresar a ellos
     private fun MostrarBrackets() {
         seVenBrackets = true
         vista.MostrarTiposBrackets()
@@ -83,4 +79,3 @@ class clsMisTratamientosPresentador(private val vista: clsMisTratamientosVista) 
     }
 }
 
-// Lógica: carga los tratamientos de la pestaña elegida; si no tiene ninguno en curso enseña los tipos de brackets abajo del botón, y si tiene, el botón cambia entre su lista y los brackets.

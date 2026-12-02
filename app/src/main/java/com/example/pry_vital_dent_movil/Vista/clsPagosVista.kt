@@ -42,14 +42,12 @@ class clsPagosVista : AppCompatActivity() {
         rvPagos = findViewById(R.id.rvPagos)
         tvAviso = findViewById(R.id.tvAviso)
 
-        // 1. PRIMERO inicializamos el adaptador y lo asignamos al RecyclerView
         pagoAdaptador = PagoAdaptador(emptyList()) { pagoSeleccionado ->
             presentador.SeleccionarPago(pagoSeleccionado)
         }
         rvPagos.layoutManager = LinearLayoutManager(this)
         rvPagos.adapter = pagoAdaptador
 
-        // 2. HASTA DESPUÉS inicializamos el presentador y cargamos los datos
         presentador = clsPagosPresentador(this)
         presentador.CargarDatosIniciales()
 
@@ -57,7 +55,6 @@ class clsPagosVista : AppCompatActivity() {
             presentador.ClickPagarAhora()
         }
 
-        // Listener para las pestañas (Realizados / Pendientes)
         tlPagos.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 tab?.position?.let { presentador.CambiarPestana(it) }
@@ -66,7 +63,7 @@ class clsPagosVista : AppCompatActivity() {
             override fun onTabReselected(tab: TabLayout.Tab?) {}
         })
 
-        configurarBarraInferior(3) // Barra inferior (Pagos = posición 3), está en NavegacionHelper.kt
+        configurarBarraInferior(3)
     }
 
     fun MostrarSaldo(monto: String, concepto: String) {
@@ -78,7 +75,6 @@ class clsPagosVista : AppCompatActivity() {
         pagoAdaptador.actualizarLista(lista)
     }
 
-    // ---------- Aviso de abajo ----------
 
     fun MostrarAviso(mensaje: String) {
         tvAviso.text = mensaje
@@ -87,7 +83,6 @@ class clsPagosVista : AppCompatActivity() {
         tvAviso.visibility = View.VISIBLE
     }
 
-    // El mismo aviso pero en rojo, para cuando algo falla al cargar
     fun MostrarAvisoError(mensaje: String) {
         tvAviso.text = mensaje
         tvAviso.setBackgroundResource(R.drawable.bg_aviso_error)

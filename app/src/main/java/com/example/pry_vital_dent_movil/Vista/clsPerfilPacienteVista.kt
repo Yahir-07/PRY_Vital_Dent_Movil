@@ -55,22 +55,16 @@ class clsPerfilPacienteVista : AppCompatActivity() {
     private lateinit var tvCerrarSesion: TextView
     private var cargandoHuella = false
     private lateinit var biometria: clsBiometria
-
-    // Cámara (ACC-08)
     private lateinit var ivFotoPerfil: ShapeableImageView
     private lateinit var btnTomarFoto: MaterialButton
     private lateinit var tvAviso: TextView
     private var uriFoto: Uri? = null
     private var tieneFoto = false
     private var fotoActual: Bitmap? = null
-
-    // Pide el permiso de cámara al sistema
     private val pedirPermisoCamara =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
             presentador.ResultadoPermisoCamara(concedido)
         }
-
-    // Abre la app de cámara; la foto queda en uriFoto
     private val tomarFoto =
         registerForActivityResult(ActivityResultContracts.TakePicture()) { tomada ->
             presentador.ResultadoFotoTomada(tomada, uriFoto)
@@ -109,14 +103,12 @@ class clsPerfilPacienteVista : AppCompatActivity() {
         btnTomarFoto = findViewById(R.id.btnTomarFoto)
         tvAviso = findViewById(R.id.tvAviso)
 
-        // Si Android cerró la pantalla mientras la cámara estaba abierta, se recupera el archivo
         uriFoto = savedInstanceState?.getString("uriFoto")?.let { Uri.parse(it) }
 
-        biometria = clsBiometria(this) // debe crearse aquí, en onCreate
+        biometria = clsBiometria(this)
         presentador = clsPerfilPacientePresentador(this)
         presentador.CargarPerfil()
 
-        // Listeners de interacciones
         swHuellaPagos.setOnCheckedChangeListener { _, isChecked ->
             if (!cargandoHuella) {
                 tvHuellaPagosEstado.text = if (isChecked) "Activada" else "Desactivada"
@@ -148,8 +140,7 @@ class clsPerfilPacienteVista : AppCompatActivity() {
             presentador.ClickTomarFoto()
         }
 
-        // Tocar la foto la abre en grande; si todavía no tiene foto, abre la cámara.
-        // Para cambiarla se usa el botón "Cambiar foto".
+
         ivFotoPerfil.setOnClickListener {
             val foto = fotoActual
             if (foto != null) MostrarFotoAmpliada(foto) else presentador.ClickTomarFoto()
@@ -168,7 +159,6 @@ class clsPerfilPacienteVista : AppCompatActivity() {
         tvHuellaPagosEstado.text = if (huellaActiva) "Activada" else "Desactivada"
     }
 
-    // ---------- Huella para pagos ----------
 
     fun BiometriaDisponible(): Boolean = biometria.EstaDisponible()
 
@@ -185,7 +175,6 @@ class clsPerfilPacienteVista : AppCompatActivity() {
         )
     }
 
-    // Cambia el interruptor sin volver a disparar su listener
     fun MarcarSwitchHuella(activa: Boolean) {
         cargandoHuella = true
         swHuellaPagos.isChecked = activa
@@ -197,7 +186,6 @@ class clsPerfilPacienteVista : AppCompatActivity() {
         Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show()
     }
 
-    // Confirmación de una sola vez, se cierra con Aceptar
     fun MostrarConfirmacion(mensaje: String) {
         MaterialAlertDialogBuilder(this)
             .setMessage(mensaje)
@@ -205,7 +193,6 @@ class clsPerfilPacienteVista : AppCompatActivity() {
             .show()
     }
 
-    // ---------- Aviso de abajo ----------
 
     fun MostrarAviso(mensaje: String) {
         tvAviso.text = mensaje
@@ -214,7 +201,6 @@ class clsPerfilPacienteVista : AppCompatActivity() {
         tvAviso.visibility = View.VISIBLE
     }
 
-    // El mismo aviso pero en rojo, para cuando algo falla al cargar
     fun MostrarAvisoError(mensaje: String) {
         tvAviso.text = mensaje
         tvAviso.setBackgroundResource(R.drawable.bg_aviso_error)
@@ -226,7 +212,6 @@ class clsPerfilPacienteVista : AppCompatActivity() {
         tvAviso.visibility = View.GONE
     }
 
-    // Le paso los datos actuales a Editar
     fun IrAEditarContacto(telefono: String, correo: String, domicilio: String) {
         val intent = Intent(this, clsEditarPerfilVista::class.java)
         intent.putExtra("telefono", telefono)
@@ -235,7 +220,6 @@ class clsPerfilPacienteVista : AppCompatActivity() {
         startActivity(intent)
     }
 
-    // Al volver de otra pantalla se recargan los datos
     override fun onRestart() {
         super.onRestart()
         presentador.RecargarDatos()
@@ -269,7 +253,6 @@ class clsPerfilPacienteVista : AppCompatActivity() {
         uriFoto?.let { outState.putString("uriFoto", it.toString()) }
     }
 
-    // ---------- Cámara: foto de perfil (ACC-08) ----------
 
     fun TieneCamara(): Boolean = packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
 
@@ -292,7 +275,6 @@ class clsPerfilPacienteVista : AppCompatActivity() {
             .show()
     }
 
-    // Permiso negado con "No volver a preguntar": se manda a los ajustes de la app
     fun MostrarDialogoAjustesCamara() {
         MaterialAlertDialogBuilder(this)
             .setIcon(R.drawable.ic_camara)
@@ -324,7 +306,6 @@ class clsPerfilPacienteVista : AppCompatActivity() {
         btnTomarFoto.setText(R.string.accion_cambiar_foto)
     }
 
-    // Foto de perfil a pantalla completa con fondo negro; se cierra con un toque o con "atrás"
     private fun MostrarFotoAmpliada(foto: Bitmap) {
         val dialogo = android.app.Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
         val imagen = ImageView(this).apply {

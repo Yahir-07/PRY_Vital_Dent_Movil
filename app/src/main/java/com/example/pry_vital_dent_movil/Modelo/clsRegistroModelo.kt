@@ -12,7 +12,6 @@ class clsRegistroModelo(private val contexto: Context) {
 
         RetrofitClient.Ejecutar(contexto, llamada) { exito, mensaje, _ ->
             if (exito) {
-                // Se guardan para que guardar_cuestionario.php compruebe la cuenta al finalizar
                 clsRegistroTemporal.Iniciar(correo, contrasena)
             }
             alTerminar(exito, mensaje)

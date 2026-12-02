@@ -39,18 +39,15 @@ class clsMisTratamientosVista : AppCompatActivity() {
         btnAgregarTratamiento = findViewById(R.id.btnAgregarTratamiento)
         fcvTiposBrackets = findViewById(R.id.fcvTiposBrackets)
 
-        // 1. PRIMERO inicializamos el adaptador y lo configuramos en el RecyclerView
         tratamientoAdaptador = TratamientoAdaptador(emptyList()) { tratamientoSeleccionado ->
             presentador.ClickTratamiento(tratamientoSeleccionado)
         }
         rvTratamientos.layoutManager = LinearLayoutManager(this)
         rvTratamientos.adapter = tratamientoAdaptador
 
-        // 2. HASTA DESPUÉS inicializamos el presentador y cargamos los datos
         presentador = clsMisTratamientosPresentador(this)
         presentador.CargarTratamientosEnCurso()
 
-        // Listener para las pestañas (En curso / Finalizados)
         tlTratamientos.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 when (tab?.position) {
@@ -62,12 +59,11 @@ class clsMisTratamientosVista : AppCompatActivity() {
             override fun onTabReselected(tab: TabLayout.Tab?) {}
         })
 
-        // Botón "Agregar tratamiento": cambia entre la lista y los tipos de brackets (abajo del botón)
         btnAgregarTratamiento.setOnClickListener {
             presentador.ClickAgregarTratamiento()
         }
 
-        configurarBarraInferior(2) // Barra inferior (Tratamientos = posición 2), está en NavegacionHelper.kt
+        configurarBarraInferior(2)
     }
 
     fun MostrarListaTratamientos(lista: List<DataTratamiento>) {
@@ -78,7 +74,6 @@ class clsMisTratamientosVista : AppCompatActivity() {
         tvAvisoTratamientos.text = mensaje
     }
 
-    // Los tipos de brackets (el Fragment del contenedor) aparecen en lugar de la lista
     fun MostrarTiposBrackets() {
         rvTratamientos.visibility = View.GONE
         fcvTiposBrackets.visibility = View.VISIBLE
@@ -100,4 +95,3 @@ class clsMisTratamientosVista : AppCompatActivity() {
     }
 }
 
-// Lógica: muestra la lista de tratamientos por pestaña y, abajo del botón, el contenedor con los tipos de brackets que aparece en lugar de la lista cuando el presentador lo indica.

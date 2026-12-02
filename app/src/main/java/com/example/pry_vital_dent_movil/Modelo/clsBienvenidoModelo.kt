@@ -4,7 +4,6 @@ import android.content.Context
 
 class clsBienvenidoModelo(private val contexto: Context) {
 
-    // Token guardado al iniciar sesión (si ya expiró, la primera API que responda 401 regresa al login)
     fun ObtenerTokenGuardado(): String {
         return clsSesion.ObtenerToken(contexto)
     }

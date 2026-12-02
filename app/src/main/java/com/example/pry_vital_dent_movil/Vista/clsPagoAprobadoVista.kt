@@ -14,7 +14,6 @@ import com.example.pry_vital_dent_movil.Presentador.clsPagoAprobadoPresentador
 class clsPagoAprobadoVista : AppCompatActivity() {
 
     companion object {
-        // Referencia (folio) del pago que se acaba de aprobar
         const val EXTRA_REFERENCIA = "REFERENCIA_PAGO"
     }
 
@@ -83,7 +82,6 @@ class clsPagoAprobadoVista : AppCompatActivity() {
     }
 
     fun IrAMisPagos() {
-        // Redirige de regreso al historial de pagos (Pantalla 13)
         val intent = Intent(this, clsPagosVista::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
         startActivity(intent)
@@ -91,7 +89,6 @@ class clsPagoAprobadoVista : AppCompatActivity() {
     }
 
     fun IrAInicio() {
-        // Redirige al panel principal / inicio
         val intent = Intent(this, clsInicioVista::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
         startActivity(intent)

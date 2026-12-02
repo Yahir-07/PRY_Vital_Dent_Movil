@@ -25,8 +25,6 @@ import com.example.pry_vital_dent_movil.R
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.progressindicator.CircularProgressIndicator
 
-// 4.3 · Reproductor de video hospedado en el servidor (ExoPlayer de Media3)
-// con controles multimedia (play/pausa, barra de progreso, adelantar/retroceder) y pantalla completa.
 @OptIn(UnstableApi::class)
 class clsReproductorVideoVista : AppCompatActivity() {
 
@@ -63,12 +61,10 @@ class clsReproductorVideoVista : AppCompatActivity() {
 
         tbReproductorVideo.setNavigationOnClickListener { presentador.ClickRegresar() }
 
-        // Botón de pantalla completa dentro de los controles del reproductor
         pvVideo.setFullscreenButtonClickListener { activar ->
             presentador.ClickPantallaCompleta(activar)
         }
 
-        // Botón/gesto "atrás" del teléfono
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 presentador.ClickRegresar()
@@ -82,7 +78,6 @@ class clsReproductorVideoVista : AppCompatActivity() {
         )
     }
 
-    // El reproductor se crea al mostrarse la pantalla y se libera al ocultarse
     override fun onStart() {
         super.onStart()
         if (urlVideo.isNotEmpty()) CrearReproductor()
@@ -130,7 +125,6 @@ class clsReproductorVideoVista : AppCompatActivity() {
         pvVideo.player = null
     }
 
-    // ---------- Métodos que usa el Presentador ----------
 
     fun MostrarDatos(titulo: String, descripcion: String) {
         tvTituloVideo.text = titulo

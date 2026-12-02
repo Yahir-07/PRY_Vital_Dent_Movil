@@ -5,7 +5,6 @@ import android.content.Context
 class clsCitaAgendadaModelo(private val contexto: Context) {
 
     fun ObtenerDetallesCitaReciente(alTerminar: (String, String, String, String, String) -> Unit) {
-        // Aquí puedes consultar SharedPreferences o la base de datos local/remota con los datos de la última cita
         val fecha = "Jueves 12 de Noviembre, 2026"
         val hora = "10:30 a. m."
         val motivo = "Ajuste de brackets"

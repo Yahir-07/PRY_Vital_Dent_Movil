@@ -6,23 +6,14 @@ import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 
-/**
- * Lector de huella o rostro del celular (AndroidX Biometric).
- * La app nunca ve la huella: Android solo responde si es el dueño del celular o no.
- *
- * IMPORTANTE: se crea en onCreate() de la Activity:  biometria = clsBiometria(this)
- */
 class clsBiometria(private val actividad: FragmentActivity) {
 
     companion object {
-        // BIOMETRIC_WEAK acepta huella y también el reconocimiento facial de la mayoría de los celulares
         private const val AUTENTICADORES = BIOMETRIC_WEAK
 
-        // Intentos fallidos permitidos antes de pedir la contraseña
         const val MAX_INTENTOS = 3
     }
 
-    // Lo que se hace en el intento actual (cambia en cada llamada a Autenticar)
     private var alExito: () -> Unit = {}
     private var alError: (String) -> Unit = {}
     private var alCancelar: () -> Unit = {}
@@ -30,7 +21,6 @@ class clsBiometria(private val actividad: FragmentActivity) {
     private var mensajeSinIntentos = ""
     private var intentosFallidos = 0
 
-    // Se crea en init (o sea, dentro del onCreate de la Activity), como lo pide Android
     private lateinit var lector: BiometricPrompt
 
     init {
@@ -43,7 +33,6 @@ class clsBiometria(private val actividad: FragmentActivity) {
                     alExito()
                 }
 
-                // Huella o rostro no reconocido; el usuario puede volver a intentar
                 override fun onAuthenticationFailed() {
                     intentosFallidos++
                     if (intentosFallidos >= MAX_INTENTOS) {
@@ -56,11 +45,9 @@ class clsBiometria(private val actividad: FragmentActivity) {
 
                 override fun onAuthenticationError(codigo: Int, mensaje: CharSequence) {
                     when (codigo) {
-                        // El usuario tocó "Cancelar" o cerró el lector: no es un error
                         BiometricPrompt.ERROR_NEGATIVE_BUTTON,
                         BiometricPrompt.ERROR_USER_CANCELED -> alCancelar()
 
-                        // Lo cancelamos nosotros al llegar a MAX_INTENTOS (ya se avisó)
                         BiometricPrompt.ERROR_CANCELED ->
                             if (intentosFallidos < MAX_INTENTOS) alCancelar()
 
@@ -75,11 +62,9 @@ class clsBiometria(private val actividad: FragmentActivity) {
         )
     }
 
-    /** true si el celular tiene sensor y el usuario ya registró una huella o rostro. */
     fun EstaDisponible(): Boolean =
         BiometricManager.from(actividad).canAuthenticate(AUTENTICADORES) == BiometricManager.BIOMETRIC_SUCCESS
 
-    /** Texto para explicar por qué no se puede usar la huella. */
     fun MotivoNoDisponible(): String =
         when (BiometricManager.from(actividad).canAuthenticate(AUTENTICADORES)) {
             BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE ->
@@ -90,11 +75,7 @@ class clsBiometria(private val actividad: FragmentActivity) {
                 "El lector de huella no está disponible en este momento. Intenta más tarde."
         }
 
-    /**
-     * Muestra el lector del sistema (huella o rostro).
-     * alIntentoFallido recibe cuántos intentos le quedan al usuario.
-     * mensajeSinIntentos: lo que se muestra al llegar a MAX_INTENTOS.
-     */
+
     fun Autenticar(
         titulo: String,
         subtitulo: String,
@@ -121,7 +102,7 @@ class clsBiometria(private val actividad: FragmentActivity) {
             .setSubtitle(subtitulo)
             .setNegativeButtonText("Cancelar")
             .setAllowedAuthenticators(AUTENTICADORES)
-            .setConfirmationRequired(false) // con rostro entra directo, sin tocar "Confirmar"
+            .setConfirmationRequired(false)
             .build()
 
         lector.authenticate(info)

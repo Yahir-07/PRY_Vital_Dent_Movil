@@ -28,7 +28,6 @@ class clsCuestionario3Vista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_contacto_emergencia)
-        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
         findViewById<MaterialToolbar>(R.id.tbContactoEmergencia).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         etNombreContacto = findViewById(R.id.etNombreContacto)

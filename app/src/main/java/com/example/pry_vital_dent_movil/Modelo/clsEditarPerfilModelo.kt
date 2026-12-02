@@ -4,7 +4,6 @@ import android.content.Context
 
 class clsEditarPerfilModelo(private val contexto: Context) {
 
-    // Manda los datos nuevos a actualizar_perfil.php
     fun GuardarContacto(
         telefono: String,
         correo: String,
@@ -20,4 +19,3 @@ class clsEditarPerfilModelo(private val contexto: Context) {
     }
 }
 
-// Manda el teléfono, el correo y el domicilio nuevos a actualizar_perfil.php. El código postal se busca en clsCodigoPostalModelo.

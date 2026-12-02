@@ -15,9 +15,6 @@ class clsRealizarPagoPresentador(private val vista: clsRealizarPagoVista) {
     private var montoAPagar: Double = 0.0
     private var pagosActivos = false
     private var procesando = false
-
-    // Clave del intento de pago (RF-45): se reutiliza mientras no cambien el tratamiento ni el monto,
-    // así dos toques en "Pagar" no generan dos cobros.
     private var claveIntento = ""
     private var datosDeLaClave = ""
 
@@ -58,7 +55,6 @@ class clsRealizarPagoPresentador(private val vista: clsRealizarPagoVista) {
         vista.MostrarTotalBoton(if (montoAPagar > 0) String.format(Locale.US, "$%,.2f", montoAPagar) else "")
     }
 
-    // PAG-02: validar selección, monto y medio antes de pagar
     fun ClickPagar(montoTexto: String) {
         if (procesando) return
         val opcion = seleccionada
@@ -87,7 +83,6 @@ class clsRealizarPagoPresentador(private val vista: clsRealizarPagoVista) {
             datosDeLaClave = datos
         }
 
-        // PAG-03 (Gustavo): si el paciente activó "Huella para pagos", primero se valida la huella
         if (modelo.HuellaPagosActiva()) {
             vista.IrAValidacionBiometrica(String.format(Locale.US, "%s - $%,.2f", opcion.concepto, montoAPagar))
         } else {
@@ -116,12 +111,11 @@ class clsRealizarPagoPresentador(private val vista: clsRealizarPagoVista) {
                 vista.AbrirMercadoPago(datos.urlPago)
             } else {
                 vista.MostrarMensaje(mensaje)
-                CargarDatosPago() // el saldo pudo cambiar (por ejemplo, el pago ya se había registrado)
+                CargarDatosPago()
             }
         }
     }
 
-    // Al volver de Mercado Pago (onResume o enlace vitaldent://pago?referencia=...)
     fun AlVolverALaApp(referenciaDelEnlace: String?) {
         val referencia = referenciaDelEnlace?.takeIf { it.isNotEmpty() } ?: modelo.ObtenerPagoEnCurso()
         if (referencia.isEmpty() || procesando) return
@@ -141,7 +135,7 @@ class clsRealizarPagoPresentador(private val vista: clsRealizarPagoVista) {
                 }
                 "rechazado" -> {
                     modelo.BorrarPagoEnCurso()
-                    claveIntento = "" // el siguiente intento es un pago nuevo
+                    claveIntento = ""
                     vista.MostrarMensaje("Pago rechazado: $mensaje No se hizo ningún cargo.")
                 }
                 "pendiente" -> vista.MostrarMensaje(mensaje)

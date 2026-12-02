@@ -42,7 +42,7 @@ class clsSesionPorTerminarVista : AppCompatActivity() {
     }
 
     fun RegresarAlFlujo() {
-        finish() // Cierra el aviso y regresa a la pantalla anterior
+        finish()
     }
 
     fun CerrarSesionYIrALogin() {
