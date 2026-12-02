@@ -4,7 +4,6 @@ import android.content.Context
 
 class clsHistorialMedicoModelo(private val contexto: Context) {
 
-    // GET historial.php: alergias registradas del paciente
     fun ObtenerAlergias(alTerminar: (List<String>) -> Unit) {
         val llamada = RetrofitClient.api.ObtenerHistorial(clsSesion.ObtenerToken(contexto), "Todo")
 
@@ -13,7 +12,6 @@ class clsHistorialMedicoModelo(private val contexto: Context) {
         }
     }
 
-    // GET historial.php?filtro=Todo | Consultas | Recetas | Tratamientos (el servidor filtra)
     fun ObtenerHistorial(filtro: String, alTerminar: (Boolean, String, List<DataHistorial>) -> Unit) {
         val llamada = RetrofitClient.api.ObtenerHistorial(clsSesion.ObtenerToken(contexto), filtro)
 

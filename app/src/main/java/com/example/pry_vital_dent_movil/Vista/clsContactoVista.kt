@@ -29,7 +29,6 @@ class clsContactoVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_contacto_horario)
-        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
         findViewById<MaterialToolbar>(R.id.tbContactoHorario).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbContactoHorario = findViewById(R.id.tbContactoHorario)

@@ -4,18 +4,14 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-// Lo usan Editar perfil y el cuestionario de registro para llenar el domicilio
 class clsCodigoPostalModelo {
 
-    // Token de COPOMEX, es el mismo que usa la web
     private val TOKEN_COPOMEX = "7c8cf8c2-b3c6-4e43-9c46-c42f28c419c3"
     private val URL_COPOMEX = "https://api.copomex.com/query/info_cp/"
 
-    // Trae municipio, estado y colonias del CP
     fun BuscarCodigoPostal(cp: String, alTerminar: (datos: DatosCodigoPostal?, mensaje: String) -> Unit) {
         val llamada = RetrofitClient.api.ConsultarCodigoPostal(URL_COPOMEX + cp, "simplified", TOKEN_COPOMEX)
 
-        // COPOMEX no responde con exito/mensaje/datos, por eso aquí no uso Ejecutar
         llamada.enqueue(object : Callback<RespuestaCopomex> {
 
             override fun onResponse(call: Call<RespuestaCopomex>, response: Response<RespuestaCopomex>) {
@@ -47,7 +43,6 @@ class clsCodigoPostalModelo {
         })
     }
 
-    // Si solo hay una colonia COPOMEX la manda como texto y no como lista
     private fun LeerColonias(asentamiento: Any?): List<String> {
         val colonias = mutableListOf<String>()
 
@@ -64,4 +59,3 @@ class clsCodigoPostalModelo {
     }
 }
 
-// Recibe un código postal, lo busca en COPOMEX y regresa el municipio, el estado y sus colonias.

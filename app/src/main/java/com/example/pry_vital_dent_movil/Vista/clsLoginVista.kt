@@ -29,7 +29,6 @@ class clsLoginVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_iniciar_sesion)
-        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
         findViewById<MaterialToolbar>(R.id.tbIniciarSesion).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         findViewById<MaterialToolbar>(R.id.tbIniciarSesion).mostrarLogo()
@@ -41,7 +40,7 @@ class clsLoginVista : AppCompatActivity() {
         btnIngresarHuella = findViewById(R.id.btnIngresarHuella)
         btnIrCrearCuenta = findViewById(R.id.btnIrCrearCuenta)
 
-        biometria = clsBiometria(this) // debe crearse aquí, en onCreate
+        biometria = clsBiometria(this)
         presentador = clsLoginPresentador(this)
 
         btnIniciarSesion.setOnClickListener {
@@ -114,7 +113,6 @@ class clsLoginVista : AppCompatActivity() {
             .setMessage("La próxima vez podrás entrar con tu huella o tu rostro, sin escribir tu contraseña.")
             .setCancelable(false)
             .setPositiveButton("Activar") { _, _ ->
-                // Se pide la huella una vez para confirmar que es el dueño del celular
                 biometria.Autenticar(
                     titulo = "Activar acceso con huella",
                     subtitulo = "Confirma tu huella o tu rostro",

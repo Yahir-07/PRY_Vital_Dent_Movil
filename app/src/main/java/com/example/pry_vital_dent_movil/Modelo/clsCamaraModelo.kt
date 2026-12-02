@@ -17,19 +17,16 @@ import com.example.pry_vital_dent_movil.R
 import java.io.ByteArrayOutputStream
 import java.io.File
 
-// ACC-08 (RNF-02): foto de perfil tomada con la cámara del celular.
-// La foto se guarda en la base de datos (tabla fotos_perfil) con la API foto_perfil.php de APIs-VD.
 class clsCamaraModelo(private val contexto: Context) {
 
     private val url = RetrofitClient.URL_CORREOS + "foto_perfil.php"
     private val hiloPrincipal = Handler(Looper.getMainLooper())
 
     companion object {
-        const val TAMANO_FOTO = 512   // la foto se guarda cuadrada de 512 x 512 px
+        const val TAMANO_FOTO = 512
         const val CALIDAD_JPG = 85
     }
 
-    // Archivo temporal donde la app de cámara guarda la foto (se comparte con FileProvider)
     fun CrearArchivoParaFoto(): Uri {
         val carpeta = File(contexto.cacheDir, "fotos").apply { mkdirs() }
         val archivo = File(carpeta, "foto_perfil.jpg")
@@ -37,8 +34,6 @@ class clsCamaraModelo(private val contexto: Context) {
         return FileProvider.getUriForFile(contexto, contexto.packageName + ".fileprovider", archivo)
     }
 
-    // Lee la foto que tomó la cámara, la endereza, la achica y la pone completa en un cuadro.
-    // Se hace en segundo plano porque la foto original puede pesar varios MB.
     fun PrepararFoto(uri: Uri, alTerminar: (Bitmap?) -> Unit) {
         Thread {
             val foto = try { LeerYAjustar(uri) } catch (e: Exception) { null }
@@ -46,7 +41,6 @@ class clsCamaraModelo(private val contexto: Context) {
         }.start()
     }
 
-    // GET foto_perfil.php: la foto guardada (null si no tiene o si falla la conexión)
     fun ObtenerFoto(alTerminar: (Bitmap?) -> Unit) {
         val token = clsSesion.ObtenerToken(contexto)
         if (token.isEmpty()) {
@@ -65,7 +59,6 @@ class clsCamaraModelo(private val contexto: Context) {
         }
     }
 
-    // POST foto_perfil.php: guarda la foto como JPG en base64
     fun GuardarFoto(foto: Bitmap, alTerminar: (Boolean, String) -> Unit) {
         val salida = ByteArrayOutputStream()
         foto.compress(Bitmap.CompressFormat.JPEG, CALIDAD_JPG, salida)
@@ -80,12 +73,10 @@ class clsCamaraModelo(private val contexto: Context) {
     private fun LeerYAjustar(uri: Uri): Bitmap? {
         val resolver = contexto.contentResolver
 
-        // 1. Medidas de la foto sin cargarla completa
         val medidas = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, medidas) }
         if (medidas.outWidth <= 0 || medidas.outHeight <= 0) return null
 
-        // 2. Cargarla reducida (potencia de 2) para no llenar la memoria
         var reduccion = 1
         while (minOf(medidas.outWidth, medidas.outHeight) / (reduccion * 2) >= TAMANO_FOTO) {
             reduccion *= 2
@@ -94,7 +85,6 @@ class clsCamaraModelo(private val contexto: Context) {
         val original = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opciones) }
             ?: return null
 
-        // 3. Girarla según cómo se sostuvo el celular (dato EXIF de la cámara)
         val orientacion = resolver.openInputStream(uri)?.use {
             ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
         } ?: ExifInterface.ORIENTATION_NORMAL
@@ -105,7 +95,6 @@ class clsCamaraModelo(private val contexto: Context) {
             else -> 0f
         }
 
-        // 4. Girarla y achicarla para que el lado más largo mida TAMANO_FOTO
         val escala = TAMANO_FOTO.toFloat() / maxOf(original.width, original.height)
         val matriz = Matrix().apply {
             postScale(escala, escala)
@@ -114,9 +103,6 @@ class clsCamaraModelo(private val contexto: Context) {
         val girada = Bitmap.createBitmap(original, 0, 0, original.width, original.height, matriz, true)
         if (girada != original) original.recycle()
 
-        // 5. Ponerla completa (sin recortar) al centro de un cuadro de TAMANO_FOTO.
-        //    Antes se recortaba el cuadro del centro y se perdían la frente y la barbilla;
-        //    ahora se ve toda la cara y lo que sobra se rellena con el color del círculo.
         val resultado = Bitmap.createBitmap(TAMANO_FOTO, TAMANO_FOTO, Bitmap.Config.ARGB_8888)
         val lienzo = Canvas(resultado)
         lienzo.drawColor(ContextCompat.getColor(contexto, R.color.vd_placeholder))

@@ -2,9 +2,9 @@ package com.example.pry_vital_dent_movil.Modelo
 
 import android.content.Context
 
+
 class clsCuestionario2Modelo(private val contexto: Context) {
 
-    // Guarda el paso 2 en memoria; se envía al servidor al finalizar el paso 3
     fun GuardarDatosClinicos(
         tipoSangre: String, tieneAlergia: Boolean, alergiaDetalle: String,
         ortodoncia: Boolean, extracciones: Boolean, endodoncia: Boolean,
@@ -24,7 +24,6 @@ class clsCuestionario2Modelo(private val contexto: Context) {
         datos.medicamentos = medicamentos
         datos.motivoConsulta = motivo
 
-        // La alergia y los antecedentes no tienen columna propia: van a pacientes.observaciones
         val antecedentes = mutableListOf<String>()
         if (ortodoncia) antecedentes.add("ortodoncia previa")
         if (extracciones) antecedentes.add("extracciones")

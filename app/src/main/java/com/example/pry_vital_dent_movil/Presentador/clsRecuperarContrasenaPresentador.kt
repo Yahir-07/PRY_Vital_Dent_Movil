@@ -8,8 +8,6 @@ import com.example.pry_vital_dent_movil.Vista.clsRecuperarContrasenaVista
 class clsRecuperarContrasenaPresentador(private val vista: clsRecuperarContrasenaVista) {
 
     private val modelo = clsRecuperarContrasenaModelo(vista)
-
-    // Correo al que se mandó el código (el paso 2 usa este mismo)
     private var correoEnviado = ""
     private var procesando = false
 
@@ -44,7 +42,6 @@ class clsRecuperarContrasenaPresentador(private val vista: clsRecuperarContrasen
         ClickEnviarCodigo(correoEnviado)
     }
 
-    // Paso 2: código + contraseña nueva
     fun ClickCambiarContrasena(codigo: String, nueva: String, confirmar: String) {
         if (procesando) return
         if (correoEnviado.isEmpty()) {

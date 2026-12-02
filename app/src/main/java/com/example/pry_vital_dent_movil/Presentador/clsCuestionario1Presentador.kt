@@ -9,11 +9,8 @@ class clsCuestionario1Presentador(private val vista: clsCuestionario1Vista) {
     private val modelo = clsCuestionario1Modelo(vista)
     private val codigoPostal = clsCodigoPostalModelo()
 
-    // El último CP que sí encontró COPOMEX
     private var cpEncontrado = ""
 
-    // Cuando el CP tiene 5 números lo busca. Si el paciente cambia un CP que ya se había
-    // encontrado, se borra lo que se llenó solo. Todo es opcional, si falla puede escribirlo a mano.
     fun CodigoPostalCambio(cp: String) {
         if (cpEncontrado != "" && cp != cpEncontrado) {
             cpEncontrado = ""
@@ -26,7 +23,6 @@ class clsCuestionario1Presentador(private val vista: clsCuestionario1Vista) {
         codigoPostal.BuscarCodigoPostal(cp) { datos, mensaje ->
             vista.MostrarBuscandoCodigoPostal(false)
 
-            // Si ya escribió otro CP mientras buscaba, esta respuesta ya no sirve
             if (vista.CodigoPostalEscrito() != cp) return@BuscarCodigoPostal
 
             if (datos == null) {
@@ -39,10 +35,6 @@ class clsCuestionario1Presentador(private val vista: clsCuestionario1Vista) {
         }
     }
 
-    // Separa el nombre completo de Crear cuenta en nombre(s) y apellidos.
-    // Regla: las dos últimas palabras son los apellidos, el resto es el nombre.
-    // Las partículas (de, del, la, las, los, y) se pegan a la palabra que sigue,
-    // para que "Juan de la Cruz López" quede como Juan / de la Cruz / López.
     fun PrellenarNombre(nombreCompleto: String) {
         val palabras = nombreCompleto.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
         if (palabras.isEmpty()) return

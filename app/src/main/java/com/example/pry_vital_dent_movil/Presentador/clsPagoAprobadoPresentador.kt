@@ -7,7 +7,6 @@ class clsPagoAprobadoPresentador(private val vista: clsPagoAprobadoVista) {
 
     private val modelo = clsPagoAprobadoModelo(vista)
 
-    // PAG-02: confirmación con fecha y monto, tomada del pago registrado en la base de datos
     fun CargarComprobante(referencia: String) {
         if (referencia.isEmpty()) {
             vista.MostrarMensaje("No se encontró el pago")

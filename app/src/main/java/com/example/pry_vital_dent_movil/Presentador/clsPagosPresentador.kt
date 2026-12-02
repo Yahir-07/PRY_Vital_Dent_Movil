@@ -12,7 +12,7 @@ class clsPagosPresentador(private val vista: clsPagosVista) {
         modelo.ObtenerSaldoPendiente { monto, concepto ->
             vista.MostrarSaldo(monto, concepto)
         }
-        CambiarPestana(0) // Por defecto muestra Realizados
+        CambiarPestana(0)
     }
 
     fun CambiarPestana(posicionTab: Int) {
@@ -29,7 +29,6 @@ class clsPagosPresentador(private val vista: clsPagosVista) {
     }
 
     fun SeleccionarPago(pago: DataPago) {
-        // Por ahora no hace nada, aquí se puede abrir el detalle después
     }
 
     fun ClickPagarAhora() {

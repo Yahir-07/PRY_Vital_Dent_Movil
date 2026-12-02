@@ -55,7 +55,6 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     private fun mostrarNotificacion(titulo: String, cuerpo: String) {
         crearCanal(this)
 
-        // Al tocarla se abre MainActivity; esa pantalla ya decide si va al login o al inicio
         val intent = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }

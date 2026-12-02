@@ -30,25 +30,21 @@ class clsValidacionBiometricaVista : AppCompatActivity() {
         tvErrorHuella = findViewById(R.id.tvErrorHuella)
         btnCancelarPago = findViewById(R.id.btnCancelarPago)
 
-        biometria = clsBiometria(this) // debe crearse aquí, en onCreate
+        biometria = clsBiometria(this)
         presentador = clsValidacionBiometricaPresentador(this)
 
-        // Texto de ejemplo para el concepto de confirmación
         tvConfirmarConcepto.text = intent.getStringExtra(clsRealizarPagoVista.EXTRA_RESUMEN_PAGO)
             ?: "Endodoncia pieza 36 - $1,800.00"
         tvErrorHuella.text = "Coloca tu dedo en el sensor"
 
-        // Al abrir la pantalla se pide la huella (post: espera a que se dibuje)
         if (savedInstanceState == null) {
             ivHuella.post { presentador.AlIniciar() }
         }
 
-        // Volver a abrir el lector al tocar el ícono de la huella
         ivHuella.setOnClickListener {
             presentador.ClickEscanearHuella()
         }
 
-        // Botón para cancelar el pago
         btnCancelarPago.setOnClickListener {
             presentador.ClickCancelarPago()
         }
@@ -69,7 +65,6 @@ class clsValidacionBiometricaVista : AppCompatActivity() {
         tvErrorHuella.visibility = View.VISIBLE
     }
 
-    // Lector real de huella o rostro (AndroidX Biometric)
     fun SolicitarHuella(mensajeSinIntentos: String) {
         biometria.Autenticar(
             titulo = "Confirma tu pago",
@@ -83,7 +78,6 @@ class clsValidacionBiometricaVista : AppCompatActivity() {
     }
 
     fun IrAPagoAprobado() {
-        // Huella aprobada: Realizar pago continúa con Mercado Pago y después muestra la Pantalla 16
         setResult(RESULT_OK)
         finish()
     }

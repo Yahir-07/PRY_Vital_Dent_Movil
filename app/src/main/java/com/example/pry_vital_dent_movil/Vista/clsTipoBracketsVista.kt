@@ -14,8 +14,6 @@ import com.google.android.material.tabs.TabLayout
 import com.example.pry_vital_dent_movil.R
 import com.example.pry_vital_dent_movil.Presentador.clsTipoBracketsPresentador
 
-// Es un Fragment (una pantalla que vive dentro de otra): se muestra dentro de Mis tratamientos,
-// abajo del botón "Agregar tratamiento". Fragment(R.layout...) le dice qué diseño va a usar.
 class clsTipoBracketsVista : Fragment(R.layout.fragment_tipos_brackets) {
     private lateinit var presentador: clsTipoBracketsPresentador
     private lateinit var tlFiltroBrackets: TabLayout
@@ -40,8 +38,6 @@ class clsTipoBracketsVista : Fragment(R.layout.fragment_tipos_brackets) {
     private lateinit var ivBracketsZafiro: ImageView
     private lateinit var ivBracketsAutoligables: ImageView
 
-    // En un Fragment esto es lo mismo que el onCreate de una Activity:
-    // aquí ya existe el diseño (view) y se buscan sus partes con view.findViewById
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -112,7 +108,6 @@ class clsTipoBracketsVista : Fragment(R.layout.fragment_tipos_brackets) {
         btnSolicitarValoracionZafiro.setOnClickListener { presentador.ClickSolicitarValoracion("Brackets de Zafiro") }
         btnSolicitarValoracionAutoligables.setOnClickListener { presentador.ClickSolicitarValoracion("Brackets Autoligables") }
 
-        // Filtros por pestañas (Todos, Estéticos, Clásicos)
         tlFiltroBrackets.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 tab?.position?.let { presentador.FiltrarBrackets(it) }
@@ -124,7 +119,6 @@ class clsTipoBracketsVista : Fragment(R.layout.fragment_tipos_brackets) {
         IgualarAlturas()
     }
 
-    // requireContext() es la pantalla que contiene a este Fragment (Mis tratamientos)
     fun MostrarMensaje(mensaje: String) {
         Toast.makeText(requireContext(), mensaje, Toast.LENGTH_SHORT).show()
     }
@@ -166,19 +160,13 @@ class clsTipoBracketsVista : Fragment(R.layout.fragment_tipos_brackets) {
         ivBracketsAutoligables.cargarImagen(urlAutoligables, R.drawable.img_brackets_autoligables)
     }
 
-    // Hace que todas las tarjetas visibles midan lo mismo que la más alta,
-    // así los botones "Solicitar valoración" quedan todos a la misma altura
-    // (el <Space> del XML empuja el botón hasta abajo de cada tarjeta).
-    // doOnLayout espera a que la pantalla ya esté acomodada, porque antes de eso las tarjetas todavía no tienen ancho y se miden mal.
     private fun IgualarAlturas() {
         requireView().doOnLayout {
             val tarjetas = listOf(cvBracketsMetalicos, cvBracketsCeramicos, cvBracketsZafiro, cvBracketsAutoligables)
             val visibles = tarjetas.filter { it.visibility == View.VISIBLE }
 
-            // Lo de adentro de cada tarjeta (su LinearLayout) es lo que se estira
             val contenidos = visibles.map { it.getChildAt(0) }
 
-            // 1. Se mide la altura real de cada una (primero se le quita la altura mínima de antes)
             var altoMayor = 0
             for (contenido in contenidos) {
                 contenido.minimumHeight = 0
@@ -191,7 +179,6 @@ class clsTipoBracketsVista : Fragment(R.layout.fragment_tipos_brackets) {
                 }
             }
 
-            // 2. Todas toman la altura de la más alta
             for (contenido in contenidos) {
                 contenido.minimumHeight = altoMayor
             }
@@ -199,4 +186,3 @@ class clsTipoBracketsVista : Fragment(R.layout.fragment_tipos_brackets) {
     }
 }
 
-// Lógica: muestra las tarjetas de brackets dentro de Mis tratamientos; filtra por pestaña, abre y cierra las características y "Solicitar valoración" lleva a Agendar cita con el motivo escrito.

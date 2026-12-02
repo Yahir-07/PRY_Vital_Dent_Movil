@@ -23,14 +23,12 @@ object clsImagenesModelo {
     fun ObtenerImagenes(contexto: Context, alTerminar: (Map<String, String>) -> Unit) {
         val app = contexto.applicationContext
 
-        // 1. Ya está en memoria (otra pantalla la pidió antes)
         enMemoria?.let {
             alTerminar(it)
             ActualizarEnSegundoPlano(app)
             return
         }
 
-        // 2. Hay una copia guardada en el teléfono: se usa de inmediato y se actualiza en segundo plano
         val guardada = LeerGuardada(app)
         if (guardada.isNotEmpty()) {
             enMemoria = guardada
@@ -39,17 +37,14 @@ object clsImagenesModelo {
             return
         }
 
-        // 3. Primera vez: hay que esperar a la API
         enEspera.add(alTerminar)
         Descargar(app)
     }
 
-    // Refresca la lista una vez por cada vez que se abre la app (por si cambió alguna imagen)
     private fun ActualizarEnSegundoPlano(app: Context) {
         if (!actualizadaEnEstaSesion) Descargar(app)
     }
 
-    // GET imagenes.php (todas las secciones en una sola llamada)
     private var descargando = false
 
     private fun Descargar(app: Context) {

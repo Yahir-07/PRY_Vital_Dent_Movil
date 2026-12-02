@@ -37,14 +37,11 @@ class clsMisCitasVista : AppCompatActivity() {
         btnAgendarNuevaCita = findViewById(R.id.btnAgendarNuevaCita)
         tvAviso = findViewById(R.id.tvAviso)
 
-        // 1. PRIMERO inicializamos el adaptador y lo configuramos en el RecyclerView
         MisCitasAdaptador = MisCitasAdaptador(emptyList()) { citaSeleccionada ->
-            // Acción al hacer clic en una cita (opcional)
         }
         rvCitas.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this)
         rvCitas.adapter = MisCitasAdaptador
 
-        // 2. HASTA DESPUÉS inicializamos el presentador y cargamos los datos
         presentador = clsMisCitasPresentador(this)
         presentador.CargarCitasProximas()
 
@@ -59,7 +56,6 @@ class clsMisCitasVista : AppCompatActivity() {
             override fun onTabReselected(tab: TabLayout.Tab?) {}
         })
 
-        // Clic en el botón para agendar nueva cita
         btnAgendarNuevaCita.setOnClickListener {
             presentador.ClickAgendarNuevaCita()
         }
@@ -70,7 +66,6 @@ class clsMisCitasVista : AppCompatActivity() {
         MisCitasAdaptador.actualizarLista(lista)
     }
 
-    // ---------- Aviso de abajo ----------
 
     fun MostrarAviso(mensaje: String) {
         tvAviso.text = mensaje
@@ -79,7 +74,6 @@ class clsMisCitasVista : AppCompatActivity() {
         tvAviso.visibility = View.VISIBLE
     }
 
-    // El mismo aviso pero en rojo, para cuando algo falla al cargar
     fun MostrarAvisoError(mensaje: String) {
         tvAviso.text = mensaje
         tvAviso.setBackgroundResource(R.drawable.bg_aviso_error)

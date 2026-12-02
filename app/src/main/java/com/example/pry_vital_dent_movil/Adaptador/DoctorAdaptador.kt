@@ -36,7 +36,6 @@ class DoctorAdaptador(
         holder.tvDoctorDescripcion.text = doctor.descripcion
         holder.tvDoctorCedula.text = "Cédula profesional ${doctor.cedula}"
 
-        // Clic en la tarjeta completa para ir al perfil
         holder.itemView.setOnClickListener {
             onSeleccionarDoctor(doctor)
         }

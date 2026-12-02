@@ -4,12 +4,10 @@ import android.content.Context
 
 class clsMisTratamientosModelo(private val contexto: Context) {
 
-    // GET tratamientos.php?estado=en_curso
     fun ObtenerTratamientosEnCurso(alTerminar: (Boolean, String, List<DataTratamiento>) -> Unit) {
         ObtenerTratamientos("en_curso", alTerminar)
     }
 
-    // GET tratamientos.php?estado=finalizado
     fun ObtenerTratamientosFinalizados(alTerminar: (Boolean, String, List<DataTratamiento>) -> Unit) {
         ObtenerTratamientos("finalizado", alTerminar)
     }

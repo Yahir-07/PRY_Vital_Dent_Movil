@@ -2,16 +2,12 @@ package com.example.pry_vital_dent_movil.Modelo
 
 import android.content.Context
 
-// Guarda la sesión del paciente en SharedPreferences (el token que entrega login.php).
 object clsSesion {
 
     private const val PREFERENCIAS = "VitalDentPreferencias"
     private const val CLAVE_TOKEN = "TOKEN_USUARIO"
     private const val CLAVE_NOMBRE = "NOMBRE_USUARIO"
     private const val CLAVE_HUELLA_PAGOS = "HUELLA_PAGOS"
-
-    // Acceso con huella en el login. Se guardan aparte para que sigan después de
-    // "Cerrar sesión": así el paciente puede volver a entrar solo con su huella.
     private const val CLAVE_HUELLA_LOGIN = "HUELLA_LOGIN"
     private const val CLAVE_HUELLA_TOKEN = "HUELLA_TOKEN"
     private const val CLAVE_HUELLA_NOMBRE = "HUELLA_NOMBRE"
@@ -40,7 +36,6 @@ object clsSesion {
         preferencias(contexto).edit().putBoolean(CLAVE_HUELLA_PAGOS, activa).apply()
     }
 
-    // ---------- Acceso con huella (login) ----------
 
     fun HuellaLoginActiva(contexto: Context): Boolean =
         preferencias(contexto).getBoolean(CLAVE_HUELLA_LOGIN, false) && ObtenerTokenHuella(contexto).isNotEmpty()

@@ -15,7 +15,6 @@ import com.google.android.material.appbar.MaterialToolbar
 class clsAvanceTratamientoVista : AppCompatActivity() {
 
     companion object {
-        // Opcional: si no se manda, se muestra el tratamiento en curso más reciente
         const val EXTRA_ID_TRATAMIENTO = "ID_TRATAMIENTO"
     }
 
@@ -31,7 +30,6 @@ class clsAvanceTratamientoVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.fragment_detalle_tratamiento)
-        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
         findViewById<MaterialToolbar>(R.id.tbDetalleTratamiento).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbDetalleTratamiento = findViewById(R.id.tbDetalleTratamiento)
@@ -43,14 +41,12 @@ class clsAvanceTratamientoVista : AppCompatActivity() {
 
         tbDetalleTratamiento.mostrarLogo()
 
-        // 1. PRIMERO inicializamos el adaptador y lo asignamos al RecyclerView
         avanceAdaptador = AvanceAdaptador(emptyList()) { avanceSeleccionado ->
             presentador.SeleccionarAvance(avanceSeleccionado)
         }
         rvAvances.layoutManager = LinearLayoutManager(this)
         rvAvances.adapter = avanceAdaptador
 
-        // 2. HASTA DESPUÉS inicializamos el presentador y cargamos los datos
         presentador = clsAvanceTratamientoPresentador(this)
         presentador.CargarDatosDetalle(intent.getStringExtra(EXTRA_ID_TRATAMIENTO) ?: "")
     }

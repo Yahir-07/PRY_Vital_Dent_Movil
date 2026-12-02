@@ -8,8 +8,6 @@ class clsPerfilDoctorPresentador(private val vista: clsPerfilDoctorVista) {
 
     private val modelo = clsPerfilDoctorModelo(vista)
     private var idDoctorActual: String = ""
-
-    // idDoctor vacío = primer doctor de la lista
     fun CargarDatosDoctor(idDoctor: String) {
         modelo.ObtenerPerfilDoctor(idDoctor) { exito, mensaje, datos ->
             if (exito && datos != null) {

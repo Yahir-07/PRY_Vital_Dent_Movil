@@ -3,10 +3,8 @@ package com.example.pry_vital_dent_movil.Presentador
 import com.example.pry_vital_dent_movil.Modelo.clsReproductorModelo
 import com.example.pry_vital_dent_movil.Vista.clsReproductorVideoVista
 
-// 4.3 · Lógica del reproductor de video (ExoPlayer vive en la Vista)
 class clsReproductorVideoPresentador(private val vista: clsReproductorVideoVista) {
 
-    // Se conservan cuando la app pasa a segundo plano y regresa
     var posicionGuardada: Long = 0L
         private set
     var reproducirAlVolver: Boolean = true
@@ -34,7 +32,6 @@ class clsReproductorVideoPresentador(private val vista: clsReproductorVideoVista
     }
 
     fun VideoTerminado() {
-        // Al terminar se regresa al inicio en pausa para poder verlo otra vez
         posicionGuardada = 0L
         reproducirAlVolver = false
         if (pantallaCompleta) ClickPantallaCompleta(false)
@@ -42,7 +39,7 @@ class clsReproductorVideoPresentador(private val vista: clsReproductorVideoVista
 
     fun ErrorReproduccion() {
         vista.MostrarCarga(false)
-        if (pantallaCompleta) ClickPantallaCompleta(false) // para que se vea el aviso
+        if (pantallaCompleta) ClickPantallaCompleta(false)
         vista.MostrarError("No se pudo reproducir el video. Revisa tu conexión a internet e inténtalo de nuevo.")
     }
 
@@ -51,7 +48,6 @@ class clsReproductorVideoPresentador(private val vista: clsReproductorVideoVista
         vista.AplicarPantallaCompleta(activar)
     }
 
-    // Botón atrás: primero sale de pantalla completa, luego cierra la pantalla
     fun ClickRegresar() {
         if (pantallaCompleta) {
             ClickPantallaCompleta(false)

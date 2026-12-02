@@ -37,7 +37,6 @@ class clsNuestrosDoctoresVista : AppCompatActivity() {
 
         tbDoctores.setNavigationOnClickListener { finish() }
 
-        // Configurar RecyclerView con su adaptador
         adaptador = DoctorAdaptador(emptyList()) { doctorSeleccionado ->
             presentador.SeleccionarDoctor(doctorSeleccionado.idDoctor)
         }

@@ -45,9 +45,6 @@ class MultimediaAdaptador(
             if (elemento.esVideo) R.string.multimedia_tipo_video else R.string.multimedia_tipo_audio
         )
 
-        // 4.1 · Imagen remota del hosting con Glide:
-        // caché en memoria y disco, marcador mientras carga, imagen de error,
-        // recorte centrado + bordes redondeados y transición suave.
         val radio = contexto.resources.getDimensionPixelSize(R.dimen.vd_radio_m)
         Glide.with(contexto)
             .load(elemento.urlMiniatura.ifBlank { null })

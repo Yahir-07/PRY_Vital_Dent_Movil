@@ -17,7 +17,6 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.progressindicator.CircularProgressIndicator
 import com.google.android.material.tabs.TabLayout
 
-// Fase 4 · Lista de videos y audios educativos (con miniaturas cargadas por Glide)
 class clsMultimediaVista : AppCompatActivity() {
 
     private lateinit var presentador: clsMultimediaPresentador
@@ -43,7 +42,6 @@ class clsMultimediaVista : AppCompatActivity() {
 
         tbMultimedia.setNavigationOnClickListener { finish() }
 
-        // 1. Adaptador primero, después el presentador
         adaptador = MultimediaAdaptador(emptyList()) { elemento ->
             presentador.ClickElemento(elemento)
         }
@@ -53,7 +51,6 @@ class clsMultimediaVista : AppCompatActivity() {
         presentador = clsMultimediaPresentador(this)
         presentador.CargarContenido(0)
 
-        // Pestañas: Todo / Videos / Audios
         tlMultimedia.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 presentador.CargarContenido(tab?.position ?: 0)
@@ -67,7 +64,6 @@ class clsMultimediaVista : AppCompatActivity() {
         }
     }
 
-    // ---------- Estados de la pantalla: Carga, Éxito, Vacío, Error ----------
 
     fun MostrarCargando() {
         pbCargaMultimedia.visibility = View.VISIBLE
@@ -113,7 +109,6 @@ class clsMultimediaVista : AppCompatActivity() {
         Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show()
     }
 
-    // ---------- Navegación ----------
 
     fun IrAReproductorVideo(elemento: DataMultimedia) {
         startActivity(CrearIntent(clsReproductorVideoVista::class.java, elemento))

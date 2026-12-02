@@ -24,10 +24,7 @@ import java.util.Locale
 class clsAgendarCitaVista : AppCompatActivity() {
 
     companion object {
-        // Opcional: id del doctor cuando se llega desde su perfil
         const val EXTRA_ID_DOCTOR = "ID_DOCTOR"
-
-        // Opcional: motivo ya escrito cuando se llega desde "Tipos de brackets"
         const val EXTRA_MOTIVO = "MOTIVO"
     }
 
@@ -44,7 +41,6 @@ class clsAgendarCitaVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_agendar_cita)
-        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
         findViewById<MaterialToolbar>(R.id.tbAgendarCita).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbAgendarCita = findViewById(R.id.tbAgendarCita)
@@ -57,36 +53,29 @@ class clsAgendarCitaVista : AppCompatActivity() {
 
         tbAgendarCita.mostrarLogo()
 
-        // No se pueden elegir días pasados
         calCita.minDate = System.currentTimeMillis() - 1000
 
-        // 1. PRIMERO inicializamos el adaptador y lo asignamos al RecyclerView (ej. en cuadrícula de 3 o 4 columnas)
         horaAdaptador = HoraAdaptador(emptyList()) { horaSeleccionada ->
             presentador.SeleccionarHora(horaSeleccionada)
         }
-        rvHoras.layoutManager = GridLayoutManager(this, 3) // O LinearLayoutManager si prefieres lista
+        rvHoras.layoutManager = GridLayoutManager(this, 3)
         rvHoras.adapter = horaAdaptador
 
-        // 2. HASTA DESPUÉS inicializamos el presentador y cargamos las fechas/horas
         presentador = clsAgendarCitaPresentador(this)
         presentador.AsignarDoctor(intent.getStringExtra(EXTRA_ID_DOCTOR) ?: "")
         presentador.CargarDoctores()
 
-        // Si venimos de "Tipos de brackets" el motivo ya viene escrito, si no queda vacío
         val motivoRecibido = intent.getStringExtra(EXTRA_MOTIVO) ?: ""
-        etMotivo.setText(motivoRecibido, false) // false = que no se abra la lista sola
+        etMotivo.setText(motivoRecibido, false)
 
-        // Obtener la fecha actual por defecto al abrir
         val fechaActual = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date(calCita.date))
         presentador.SeleccionarFecha(fechaActual)
 
-        // Listener cuando el usuario cambia de fecha en el CalendarView
         calCita.setOnDateChangeListener { _, year, month, dayOfMonth ->
             val fechaFormateada = String.format(Locale.getDefault(), "%02d/%02d/%d", dayOfMonth, month + 1, year)
             presentador.SeleccionarFecha(fechaFormateada)
         }
 
-        // Clic en el botón para confirmar la cita
         btnConfirmarCita.setOnClickListener {
             val motivo = etMotivo.text.toString().trim()
             presentador.ClickConfirmarCita(motivo)

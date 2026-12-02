@@ -34,7 +34,6 @@ class MisCitasAdaptador(
         holder.tvCitaDetalle.text = cita.detalleFecha
         holder.tvCitaEstado.text = cita.estado
 
-        // Si gustas puedes manejar iconos dinámicos o dejar el predeterminado del XML
 
         holder.itemView.setOnClickListener {
             onSeleccionarCita(cita)

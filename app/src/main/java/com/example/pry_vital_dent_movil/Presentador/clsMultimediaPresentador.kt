@@ -7,8 +7,6 @@ import com.example.pry_vital_dent_movil.Vista.clsMultimediaVista
 class clsMultimediaPresentador(private val vista: clsMultimediaVista) {
 
     private val modelo = clsMultimediaModelo(vista)
-
-    // 0 = Todo, 1 = Videos, 2 = Audios (pestañas de la pantalla)
     fun CargarContenido(posicionPestana: Int) {
         vista.MostrarCargando()
 
@@ -33,7 +31,7 @@ class clsMultimediaPresentador(private val vista: clsMultimediaVista) {
         fun TipoDePestana(posicion: Int): String? = when (posicion) {
             1 -> DataMultimedia.TIPO_VIDEO
             2 -> DataMultimedia.TIPO_AUDIO
-            else -> null // null = el servidor manda todo
+            else -> null
         }
     }
 }

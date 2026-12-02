@@ -34,7 +34,6 @@ class PagoAdaptador(
         holder.tvPagoDetalle.text = pago.detalle
         holder.tvPagoEstado.text = pago.estado
 
-        // Aplicar fondo según el estado del pago (como se indica en tu XML)
         when (pago.estado.lowercase()) {
             "aprobado" -> holder.tvPagoEstado.setBackgroundResource(R.drawable.bg_estado_exito)
             "rechazado" -> holder.tvPagoEstado.setBackgroundResource(R.drawable.bg_estado_error)

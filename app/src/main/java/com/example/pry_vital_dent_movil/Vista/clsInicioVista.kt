@@ -104,7 +104,6 @@ class clsInicioVista : AppCompatActivity() {
         tvPagosPendientes.text = textoPagos
     }
 
-    // ---------- Aviso de abajo ----------
 
     fun MostrarAviso(mensaje: String) {
         tvAviso.text = mensaje
@@ -113,7 +112,6 @@ class clsInicioVista : AppCompatActivity() {
         tvAviso.visibility = View.VISIBLE
     }
 
-    // El mismo aviso pero en rojo, para cuando algo falla al cargar
     fun MostrarAvisoError(mensaje: String) {
         tvAviso.text = mensaje
         tvAviso.setBackgroundResource(R.drawable.bg_aviso_error)

@@ -9,11 +9,7 @@ class clsEditarPerfilPresentador(private val vista: clsEditarPerfilVista) {
 
     private val modelo = clsEditarPerfilModelo(vista)
     private val codigoPostal = clsCodigoPostalModelo()
-
-    // Domicilio que ya tenía, se usa si no escribe uno nuevo
     private var domicilioActual = ""
-
-    // Lo que regresó SEPOMEX del último CP
     private var cpEncontrado = ""
     private var municipio = ""
     private var estado = ""
@@ -25,9 +21,7 @@ class clsEditarPerfilPresentador(private val vista: clsEditarPerfilVista) {
         vista.MostrarDatosActuales(telefono, correo, domicilio)
     }
 
-    // Cada vez que cambia el CP
     fun CodigoPostalCambio(cp: String) {
-        // Si cambió el CP se borra lo de antes
         if (cp != cpEncontrado) {
             cpEncontrado = ""
             municipio = ""
@@ -35,13 +29,11 @@ class clsEditarPerfilPresentador(private val vista: clsEditarPerfilVista) {
             vista.LimpiarDatosDomicilio()
         }
 
-        // Se busca hasta que tenga los 5 números
         if (cp.length == 5) {
             vista.MostrarBuscandoCodigoPostal(true)
             codigoPostal.BuscarCodigoPostal(cp) { datos, mensaje ->
                 vista.MostrarBuscandoCodigoPostal(false)
 
-                // Si ya escribió otro CP mientras buscaba, esta respuesta ya no sirve
                 if (vista.CodigoPostalEscrito() != cp) return@BuscarCodigoPostal
 
                 if (datos == null) {
@@ -61,7 +53,6 @@ class clsEditarPerfilPresentador(private val vista: clsEditarPerfilVista) {
         if (guardando) return
         vista.LimpiarErrores()
 
-        // Mismas validaciones que tiene actualizar_perfil.php
         if (telefono.length != 10 || !telefono.all { it.isDigit() }) {
             vista.MostrarErrorTelefono("El teléfono debe tener 10 números")
             return
@@ -71,7 +62,6 @@ class clsEditarPerfilPresentador(private val vista: clsEditarPerfilVista) {
             return
         }
 
-        // Si no llenó nada del domicilio se deja el que ya tenía
         val domicilio: String
         val noCambioDomicilio = cp.isEmpty() && colonia.isEmpty() && calle.isEmpty()
 
@@ -93,7 +83,6 @@ class clsEditarPerfilPresentador(private val vista: clsEditarPerfilVista) {
             domicilio = ArmarDomicilio(calle, colonia, cp)
         }
 
-        // Guardar en el servidor
         guardando = true
         vista.MostrarGuardando(true)
         modelo.GuardarContacto(telefono, correo.lowercase(), domicilio) { exito, mensaje ->
@@ -108,7 +97,6 @@ class clsEditarPerfilPresentador(private val vista: clsEditarPerfilVista) {
         }
     }
 
-    // En la BD el domicilio es un solo campo de 200, por eso se junta todo
     private fun ArmarDomicilio(calle: String, colonia: String, cp: String): String {
         val partes = listOf(calle, "Col. $colonia", municipio, estado, "C.P. $cp")
         return partes.filter { it.isNotBlank() }.joinToString(", ").take(200)
@@ -123,5 +111,3 @@ class clsEditarPerfilPresentador(private val vista: clsEditarPerfilVista) {
     }
 }
 
-// Lógica: cuando el CP tiene 5 números lo busca, y al guardar revisa el teléfono, el correo y el
-// domicilio, se los manda al modelo y si todo sale bien regresa a Mi perfil.

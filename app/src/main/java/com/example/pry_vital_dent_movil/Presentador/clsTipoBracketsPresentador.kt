@@ -6,7 +6,6 @@ import com.example.pry_vital_dent_movil.Modelo.clsImagenesModelo
 
 class clsTipoBracketsPresentador(private val vista: clsTipoBracketsVista) {
 
-    // La vista ahora es un Fragment; requireContext() le da al modelo la pantalla donde vive
     private val modelo = clsTipoBracketsModelo(vista.requireContext())
 
     fun ClickVerCaracteristicas(estaOculto: Boolean): Boolean {
@@ -15,7 +14,7 @@ class clsTipoBracketsPresentador(private val vista: clsTipoBracketsVista) {
 
     fun ClickSolicitarValoracion(tipoBracket: String) {
         val motivo = modelo.ArmarMotivoValoracion(tipoBracket)
-        vista.IrAAgendarValoracion(motivo) // Agendar cita se abre con el motivo ya escrito
+        vista.IrAAgendarValoracion(motivo)
     }
 
     fun FiltrarBrackets(posicionTab: Int) {

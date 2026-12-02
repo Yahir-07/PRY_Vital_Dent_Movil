@@ -18,32 +18,22 @@ import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
 
-    // APIs publicadas en el hosting (Hostinger): funcionan desde cualquier red, con HTTPS
     const val URL_HOSTING = "https://victor.4buthh.com/APIS_proyecto/"
 
-    // true = usar el XAMPP de tu PC (C:\xampp\htdocs\APIS_proyecto) para hacer pruebas locales
     const val USAR_SERVIDOR_LOCAL = false
 
     val URL_BASE: String = if (USAR_SERVIDOR_LOCAL) "http://192.168.137.1/APIS_proyecto/" else URL_HOSTING
 
-    // APIs de correos de citas con Brevo (carpeta APIs-VD). Cambia la ruta si se sube en otra carpeta.
     val URL_CORREOS: String =
         if (USAR_SERVIDOR_LOCAL) "http://192.168.137.1/APIs-VD/" else "https://victor.4buthh.com/APIs-VD/"
 
-    // Solo en modo local: direcciones donde puede estar la PC con XAMPP.
-    // Se prueban en orden y se recuerda la que funcionó.
-    // · 192.168.137.1 = la PC cuando comparte su "Zona con cobertura inalámbrica" (siempre es la misma)
-    // · 10.177.56.181 / 172.26.72.181 = IP de la PC en el WiFi (cambia con la red: revísala con "ipconfig")
-    // · 10.0.2.2 = la PC vista desde el emulador de Android Studio
     private val SERVIDORES = listOf("192.168.137.1", "10.177.56.181", "172.26.72.181", "10.0.2.2")
 
     @Volatile
     private var servidorActivo: String = SERVIDORES.first()
 
-    // Encabezado donde viaja el token de sesión
     const val ENCABEZADO_TOKEN = "X-Auth-Token"
 
-    // Si no se puede conectar a una dirección, prueba la siguiente de SERVIDORES
     private val buscarServidor = Interceptor { chain ->
         val original = chain.request()
         val orden = listOf(servidorActivo) + SERVIDORES.filter { it != servidorActivo }
@@ -58,7 +48,7 @@ object RetrofitClient {
                 servidorActivo = servidor
                 return@Interceptor respuesta
             } catch (e: IOException) {
-                ultimoError = e // no respondió: se intenta con la siguiente dirección
+                ultimoError = e
             }
         }
         throw ultimoError ?: IOException("No se encontró el servidor")
@@ -79,11 +69,7 @@ object RetrofitClient {
             .create(ApiService::class.java)
     }
 
-    /**
-     * Ejecuta una llamada en segundo plano y regresa el resultado en el hilo principal.
-     * alTerminar(exito, mensaje, datos)
-     * Si el servidor responde 401 a una petición con token, se cierra la sesión y se manda al login.
-     */
+
     fun <T> Ejecutar(
         contexto: Context,
         llamada: Call<RespuestaApi<T>>,

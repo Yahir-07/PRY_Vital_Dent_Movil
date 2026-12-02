@@ -37,9 +37,7 @@ class clsEditarPerfilVista : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_editar_perfil)
-        // Flecha de regreso del encabezado: hace lo mismo que el botón Atrás del celular
         findViewById<MaterialToolbar>(R.id.tbEditarPerfil).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
-
         tbEditarPerfil = findViewById(R.id.tbEditarPerfil)
         tilTelefono = findViewById(R.id.tilTelefono)
         etTelefono = findViewById(R.id.etTelefono)
@@ -61,18 +59,15 @@ class clsEditarPerfilVista : AppCompatActivity() {
 
         presentador = clsEditarPerfilPresentador(this)
 
-        // Datos que manda Mi perfil
         val telefono = intent.getStringExtra("telefono") ?: ""
         val correo = intent.getStringExtra("correo") ?: ""
         val domicilio = intent.getStringExtra("domicilio") ?: ""
         presentador.MostrarDatosActuales(telefono, correo, domicilio)
 
-        // doAfterTextChanged se ejecuta cada que cambia el texto
         etCodigoPostal.doAfterTextChanged { texto ->
             presentador.CodigoPostalCambio(texto.toString().trim())
         }
 
-        // Para que la lista se abra con solo tocar
         etColonia.setOnClickListener {
             etColonia.showDropDown()
         }
@@ -99,7 +94,6 @@ class clsEditarPerfilVista : AppCompatActivity() {
 
     fun CodigoPostalEscrito(): String = etCodigoPostal.text.toString().trim()
 
-    // ---------- Código postal (SEPOMEX) ----------
 
     fun MostrarBuscandoCodigoPostal(buscando: Boolean) {
         tilCodigoPostal.helperText = if (buscando) "Buscando tu código postal…" else null
@@ -111,7 +105,6 @@ class clsEditarPerfilVista : AppCompatActivity() {
         etEstado.setText(estado)
         etColonia.setSimpleItems(colonias.toTypedArray())
 
-        // Si solo hay una colonia, se elige sola
         if (colonias.size == 1) {
             etColonia.setText(colonias[0], false)
         }
@@ -124,7 +117,6 @@ class clsEditarPerfilVista : AppCompatActivity() {
         etColonia.setSimpleItems(arrayOf())
     }
 
-    // ---------- Errores en los campos ----------
 
     fun LimpiarErrores() {
         tilTelefono.error = null
@@ -159,7 +151,6 @@ class clsEditarPerfilVista : AppCompatActivity() {
         etCalle.requestFocus()
     }
 
-    // ---------- Guardar ----------
 
     fun MostrarGuardando(guardando: Boolean) {
         btnGuardarCambios.isEnabled = !guardando
@@ -171,7 +162,6 @@ class clsEditarPerfilVista : AppCompatActivity() {
         Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show()
     }
 
-    // No se puede cerrar tocando afuera, así siempre regresa a Mi perfil con Aceptar
     fun MostrarDatosGuardados(mensaje: String) {
         MaterialAlertDialogBuilder(this)
             .setMessage(mensaje)
@@ -185,5 +175,3 @@ class clsEditarPerfilVista : AppCompatActivity() {
     }
 }
 
-// Lógica: muestra los datos actuales del paciente, le avisa al presentador cuando escribe el CP o
-// toca Guardar, y enseña los errores o las colonias que le regresan.

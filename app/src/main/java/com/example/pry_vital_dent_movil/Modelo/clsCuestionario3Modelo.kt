@@ -6,7 +6,6 @@ class clsCuestionario3Modelo(private val contexto: Context) {
 
     private var enviando = false
 
-    // POST guardar_cuestionario.php: manda los 3 pasos juntos a la ficha del paciente
     fun FinalizarCuestionario(
         nombreContacto: String, parentesco: String, telefonoContacto: String,
         telefonoAlterno: String, aceptaAviso: Boolean, alTerminar: (Boolean, String) -> Unit
@@ -26,7 +25,6 @@ class clsCuestionario3Modelo(private val contexto: Context) {
             return
         }
 
-        // Evita mandar dos veces si se toca Finalizar seguido
         if (enviando) return
         enviando = true
 

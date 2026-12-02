@@ -8,7 +8,6 @@ class clsAvisoPrivacidadPresentador(private val vista: clsAvisoPrivacidadVista, 
 
     private val modelo = clsAvisoPrivacidadModelo(contexto)
 
-    // El botón Aceptar solo se habilita con la casilla de la burbuja marcada
     fun CasillaCambiada(marcada: Boolean) {
         vista.HabilitarAceptar(marcada)
     }

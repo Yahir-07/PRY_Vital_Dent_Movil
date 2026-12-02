@@ -2,6 +2,7 @@ package com.example.pry_vital_dent_movil.Modelo
 
 import android.content.Context
 
+
 class clsContactoModelo(private val contexto: Context) {
 
     fun ObtenerDatosContactoHorario(alTerminar: (String, String, String, String, String) -> Unit) {

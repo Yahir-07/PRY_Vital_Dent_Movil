@@ -39,7 +39,7 @@ object clsNotificacionesModelo {
     }
 
     fun DesactivarCelular(contexto: Context) {
-        val tokenSesion = clsSesion.ObtenerToken(contexto) // se lee ahora, antes de que se borre
+        val tokenSesion = clsSesion.ObtenerToken(contexto)
         if (tokenSesion.isEmpty()) return
 
         FirebaseMessaging.getInstance().token

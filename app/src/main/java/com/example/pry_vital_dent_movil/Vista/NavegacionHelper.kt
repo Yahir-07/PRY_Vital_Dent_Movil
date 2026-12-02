@@ -24,7 +24,7 @@ fun AppCompatActivity.configurarBarraInferior(indiceActual: Int) {
         if (destino != null) {
             val intent = Intent(this, destino)
             startActivity(intent)
-            overridePendingTransition(0, 0) // <-- Esto elimina por completo la animación de salida/entrada
+            overridePendingTransition(0, 0)
             finish()
             true
         } else {
