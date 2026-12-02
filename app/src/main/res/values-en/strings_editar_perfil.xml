@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="editar_perfil_titulo">Edit contact information</string>
+    <string name="editar_perfil_domicilio_actual">Current address</string>
+    <string name="editar_perfil_cambiar_domicilio">Change address (optional)</string>
+    <string name="editar_perfil_ayuda_domicilio">If you don\'t want to change your address, leave these fields empty.</string>
+    <string name="etiqueta_municipio">Municipality or borough</string>
+    <string name="etiqueta_colonia">Neighborhood</string>
+    <string name="etiqueta_calle_numero">Street and number</string>
+    <string name="placeholder_colonia">Choose your neighborhood</string>
+    <string name="placeholder_calle_numero">Av. Juárez #123</string>
+    <string name="placeholder_telefono_editar">5512345678</string>
+    <string name="placeholder_correo_editar">youremail@example.com</string>
+    <string name="placeholder_se_llena_solo">Filled in from your ZIP code</string>
+</resources>

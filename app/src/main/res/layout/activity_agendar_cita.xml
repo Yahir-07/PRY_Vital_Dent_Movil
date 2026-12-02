@@ -35,24 +35,78 @@
             android:layout_height="wrap_content"
             android:padding="@dimen/vd_margen_pantalla">
 
+            <TextView
+                android:id="@+id/tvInstrucciones"
+                style="@style/VitalDent.Texto.Caption"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/agendar_instrucciones"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/lblDoctor"
+                android:accessibilityHeading="true"
+                style="@style/VitalDent.Texto.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/vd_espacio_l"
+                android:labelFor="@+id/actvDoctor"
+                android:text="@string/etiqueta_doctor_cita"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvInstrucciones" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilDoctor"
+                style="@style/VitalDent.Campo.Desplegable"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/lblDoctor"
+                app:placeholderText="@string/placeholder_doctor">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/actvDoctor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:importantForAutofill="no"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/lblFecha"
+                android:accessibilityHeading="true"
+                style="@style/VitalDent.Texto.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/vd_espacio_l"
+                android:labelFor="@+id/calCita"
+                android:text="@string/etiqueta_fecha_cita"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tilDoctor" />
+
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cvCalendario"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                app:layout_constraintTop_toBottomOf="@+id/lblFecha">
 
                 <!-- Los días sin cupo se validan desde código (minDate / OnDateChangeListener) -->
                 <CalendarView
                     android:id="@+id/calCita"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/cd_calendario_cita" />
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Desde código: getString(R.string.hora_disponible_fecha, "jueves 12 de nov") -->
             <TextView
                 android:id="@+id/tvHoraDisponible"
+                android:accessibilityHeading="true"
                 style="@style/VitalDent.Texto.Etiqueta"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -89,9 +143,11 @@
 
             <TextView
                 android:id="@+id/lblMotivo"
+                android:accessibilityHeading="true"
                 style="@style/VitalDent.Texto.Etiqueta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/vd_espacio_l"
                 android:labelFor="@+id/etMotivo"
                 android:text="@string/etiqueta_motivo_cita"
                 app:layout_constraintStart_toStartOf="parent"

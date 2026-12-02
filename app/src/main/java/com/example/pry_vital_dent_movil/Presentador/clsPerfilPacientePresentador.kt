@@ -137,6 +137,14 @@ class clsPerfilPacientePresentador(private val vista: clsPerfilPacienteVista) {
         vista.IrANuestrosDoctores()
     }
 
+    fun ClickIdioma() {
+        vista.MostrarSelectorIdioma()
+    }
+
+    fun CambiarIdioma(codigo: String) {
+        vista.AplicarIdioma(codigo)
+    }
+
     fun ClickContactoHorario() {
         vista.IrAContactoHorario()
     }

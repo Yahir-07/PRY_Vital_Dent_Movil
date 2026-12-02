@@ -2,6 +2,7 @@ package com.example.pry_vital_dent_movil.Vista
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.CalendarView
 import android.widget.TextView
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.example.pry_vital_dent_movil.R
 import com.example.pry_vital_dent_movil.Adaptador.HoraAdaptador
+import com.example.pry_vital_dent_movil.Modelo.DataDoctor
 import com.example.pry_vital_dent_movil.Modelo.DataHora
 import com.example.pry_vital_dent_movil.Presentador.clsAgendarCitaPresentador
 import com.google.android.material.appbar.MaterialToolbar
@@ -28,6 +30,7 @@ class clsAgendarCitaVista : AppCompatActivity() {
 
     private lateinit var presentador: clsAgendarCitaPresentador
     private lateinit var tbAgendarCita: MaterialToolbar
+    private lateinit var actvDoctor: MaterialAutoCompleteTextView
     private lateinit var calCita: CalendarView
     private lateinit var tvHoraDisponible: TextView
     private lateinit var rvHoras: RecyclerView
@@ -41,6 +44,7 @@ class clsAgendarCitaVista : AppCompatActivity() {
         findViewById<MaterialToolbar>(R.id.tbAgendarCita).setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
 
         tbAgendarCita = findViewById(R.id.tbAgendarCita)
+        actvDoctor = findViewById(R.id.actvDoctor)
         calCita = findViewById(R.id.calCita)
         tvHoraDisponible = findViewById(R.id.tvHoraDisponible)
         rvHoras = findViewById(R.id.rvHoras)
@@ -59,6 +63,7 @@ class clsAgendarCitaVista : AppCompatActivity() {
 
         presentador = clsAgendarCitaPresentador(this)
         presentador.AsignarDoctor(intent.getStringExtra(EXTRA_ID_DOCTOR) ?: "")
+        presentador.CargarDoctores()
 
         val motivoRecibido = intent.getStringExtra(EXTRA_MOTIVO) ?: ""
         etMotivo.setText(motivoRecibido, false)
@@ -74,6 +79,18 @@ class clsAgendarCitaVista : AppCompatActivity() {
         btnConfirmarCita.setOnClickListener {
             val motivo = etMotivo.text.toString().trim()
             presentador.ClickConfirmarCita(motivo)
+        }
+    }
+
+    fun MostrarDoctores(listaDoctores: List<DataDoctor>, idSeleccionado: String) {
+        val opciones = listaDoctores.map { "${it.nombre} - ${it.especialidad}" }
+        actvDoctor.setAdapter(ArrayAdapter(this, android.R.layout.simple_list_item_1, opciones))
+        val posicion = listaDoctores.indexOfFirst { it.idDoctor == idSeleccionado }
+        if (posicion >= 0) {
+            actvDoctor.setText(opciones[posicion], false)
+        }
+        actvDoctor.setOnItemClickListener { _, _, posicionElegida, _ ->
+            presentador.SeleccionarDoctor(listaDoctores[posicionElegida].idDoctor)
         }
     }
 

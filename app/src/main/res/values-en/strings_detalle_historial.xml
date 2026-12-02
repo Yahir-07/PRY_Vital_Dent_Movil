@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detalle_historial_titulo">Consultation details</string>
+    <string name="detalle_historial_marca">Vital Dent</string>
+    <string name="detalle_historial_consultorio">Dental clinic</string>
+    <string name="detalle_historial_medico">Doctor</string>
+    <string name="detalle_historial_especialidad">Specialty</string>
+    <string name="detalle_historial_diagnostico">Diagnosis</string>
+    <string name="detalle_historial_observaciones">Notes</string>
+    <string name="detalle_historial_seguimiento">Follow-up</string>
+    <string name="detalle_historial_rp">Rx</string>
+    <string name="detalle_historial_indicaciones">Instructions</string>
+    <string name="detalle_historial_folio">Reference %1$s</string>
+    <string name="detalle_historial_sin_receta">No medications were prescribed in this consultation.</string>
+    <string name="detalle_historial_aviso">Read-only record. If something does not match, talk to your doctor.</string>
+
+    <string name="ej_detalle_fecha">October 24, 2026</string>
+    <string name="ej_detalle_folio">Reference RX-0005</string>
+    <string name="ej_detalle_doctor">Dr. Andrés Ruiz</string>
+    <string name="ej_detalle_especialidad">Orthodontics</string>
+    <string name="ej_detalle_diagnostico">Deep cavity in tooth 36</string>
+    <string name="ej_detalle_observaciones">Root canal scheduled. Avoid very cold or hard foods.</string>
+    <string name="ej_detalle_seguimiento">Come back in 15 days</string>
+    <string name="ej_detalle_medicamento">1. Ibuprofen 400 mg</string>
+    <string name="ej_detalle_indicacion">1 tablet · every 8 hours · 3 days</string>
+    <string name="ej_detalle_indicaciones">Take the medications after eating. If you notice any reaction, call the clinic.</string>
+</resources>

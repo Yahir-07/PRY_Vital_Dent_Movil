@@ -17,6 +17,8 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -52,6 +54,7 @@ class clsPerfilPacienteVista : AppCompatActivity() {
     private lateinit var tvHuellaPagos: TextView
     private lateinit var tvHuellaPagosEstado: TextView
     private lateinit var swHuellaPagos: MaterialSwitch
+    private lateinit var tvIdioma: TextView
     private lateinit var tvCerrarSesion: TextView
     private var cargandoHuella = false
     private lateinit var biometria: clsBiometria
@@ -98,6 +101,7 @@ class clsPerfilPacienteVista : AppCompatActivity() {
         tvHuellaPagos = findViewById(R.id.tvHuellaPagos)
         tvHuellaPagosEstado = findViewById(R.id.tvHuellaPagosEstado)
         swHuellaPagos = findViewById(R.id.swHuellaPagos)
+        tvIdioma = findViewById(R.id.tvIdioma)
         tvCerrarSesion = findViewById(R.id.tvCerrarSesion)
         ivFotoPerfil = findViewById(R.id.ivFotoPerfil)
         btnTomarFoto = findViewById(R.id.btnTomarFoto)
@@ -111,7 +115,7 @@ class clsPerfilPacienteVista : AppCompatActivity() {
 
         swHuellaPagos.setOnCheckedChangeListener { _, isChecked ->
             if (!cargandoHuella) {
-                tvHuellaPagosEstado.text = if (isChecked) "Activada" else "Desactivada"
+                tvHuellaPagosEstado.setText(if (isChecked) R.string.estado_activada else R.string.estado_desactivada)
                 presentador.CambiarEstadoHuella(isChecked)
             }
         }
@@ -130,6 +134,10 @@ class clsPerfilPacienteVista : AppCompatActivity() {
 
         tvContactoHorario.setOnClickListener {
             presentador.ClickContactoHorario()
+        }
+
+        tvIdioma.setOnClickListener {
+            presentador.ClickIdioma()
         }
 
         tvCerrarSesion.setOnClickListener {
@@ -156,7 +164,7 @@ class clsPerfilPacienteVista : AppCompatActivity() {
         cargandoHuella = true
         swHuellaPagos.isChecked = huellaActiva
         cargandoHuella = false
-        tvHuellaPagosEstado.text = if (huellaActiva) "Activada" else "Desactivada"
+        tvHuellaPagosEstado.setText(if (huellaActiva) R.string.estado_activada else R.string.estado_desactivada)
     }
 
 
@@ -179,7 +187,7 @@ class clsPerfilPacienteVista : AppCompatActivity() {
         cargandoHuella = true
         swHuellaPagos.isChecked = activa
         cargandoHuella = false
-        tvHuellaPagosEstado.text = if (activa) "Activada" else "Desactivada"
+        tvHuellaPagosEstado.setText(if (activa) R.string.estado_activada else R.string.estado_desactivada)
     }
 
     fun MostrarMensaje(mensaje: String) {
@@ -223,6 +231,28 @@ class clsPerfilPacienteVista : AppCompatActivity() {
     override fun onRestart() {
         super.onRestart()
         presentador.RecargarDatos()
+    }
+
+    fun MostrarSelectorIdioma() {
+        val codigos = arrayOf("es", "en")
+        val idiomaActual = AppCompatDelegate.getApplicationLocales()[0]?.language
+            ?: resources.configuration.locales[0].language
+        val seleccionado = codigos.indexOf(idiomaActual).coerceAtLeast(0)
+        MaterialAlertDialogBuilder(this)
+            .setIcon(R.drawable.ic_idioma)
+            .setTitle(R.string.perfil_idioma_titulo)
+            .setSingleChoiceItems(R.array.nombres_idiomas, seleccionado) { dialogo, posicion ->
+                dialogo.dismiss()
+                if (posicion != seleccionado) {
+                    presentador.CambiarIdioma(codigos[posicion])
+                }
+            }
+            .setNegativeButton(R.string.accion_cancelar, null)
+            .show()
+    }
+
+    fun AplicarIdioma(codigo: String) {
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(codigo))
     }
 
     fun IrACambiarContrasena() {

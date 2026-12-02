@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recuperar_descripcion_codigo">We will send a 6-digit code to your email so you can create a new password.</string>
+    <string name="accion_enviar_codigo">Send code</string>
+    <string name="recuperar_paso_codigo">Enter the code you received and your new password.</string>
+    <string name="etiqueta_codigo">6-digit code *</string>
+    <string name="placeholder_codigo">000000</string>
+    <string name="accion_cambiar_contrasena">Change password</string>
+    <string name="accion_reenviar_codigo">I didn\'t get it, send another code</string>
+
+    <string name="cd_foto_perfil">Profile photo</string>
+    <string name="accion_tomar_foto">Take photo</string>
+    <string name="accion_cambiar_foto">Change photo</string>
+    <string name="camara_permiso_titulo">Camera permission</string>
+    <string name="camara_permiso_explicacion">Vital Dent uses the camera only to take your profile photo. The photo is saved to your account and is not used for anything else.</string>
+    <string name="camara_permiso_denegado">Without camera permission the photo cannot be taken. You can enable it in Settings, under App permissions.</string>
+    <string name="accion_permitir">Allow</string>
+    <string name="accion_abrir_ajustes">Open settings</string>
+    <string name="accion_ahora_no">Not now</string>
+</resources>

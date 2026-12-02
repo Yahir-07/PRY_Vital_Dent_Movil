@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacidad_titulo">Privacy notice</string>
+    <string name="privacidad_actualizacion">Last updated: November 2026</string>
+    <string name="privacidad_resumen">Before continuing, read how we protect your personal and health data.</string>
+    <string name="privacidad_casilla">I have read and accept the privacy notice, including the use of my health data for my care.</string>
+    <string name="privacidad_aceptar">Accept</string>
+    <string name="privacidad_cerrar">Close privacy notice</string>
+
+    <string name="privacidad_1_titulo">1. Data controller</string>
+    <string name="privacidad_1_texto">Vital Dent, located at Av. Juárez 45, Centro, Huejutla, Hidalgo (phone 789 896 1020), is responsible for the processing of your personal data.</string>
+
+    <string name="privacidad_2_titulo">2. Data we collect</string>
+    <string name="privacidad_2_texto">Identification and contact: name, date of birth, phone, email, address, emergency contact and profile photo.</string>
+
+    <string name="privacidad_3_titulo">3. Health data (sensitive)</string>
+    <string name="privacidad_3_texto">Medical and dental history, initial questionnaire, odontogram, clinical notes and treatments. We only process them with your express consent.</string>
+
+    <string name="privacidad_4_titulo">4. Purposes</string>
+    <string name="privacidad_4_texto">Primary: create your record, book appointments, follow up on your treatment and issue receipts. Secondary: reminders and satisfaction surveys, which you may decline.</string>
+
+    <string name="privacidad_5_titulo">5. Transfers</string>
+    <string name="privacidad_5_texto">We do not sell your data. It is only shared when required by law or with your consent.</string>
+
+    <string name="privacidad_6_titulo">6. External services</string>
+    <string name="privacidad_6_texto">Firebase sends appointment and payment notifications. Payments are made in Mercado Pago: Vital Dent does not receive or store your card details. The Get directions button opens Google Maps.</string>
+
+    <string name="privacidad_7_titulo">7. ARCO rights</string>
+    <string name="privacidad_7_texto">You can request access, rectification, cancellation or opposition at the front desk or by phone. We respond within a maximum of 20 business days.</string>
+
+    <string name="privacidad_8_titulo">8. Security</string>
+    <string name="privacidad_8_texto">Encrypted passwords, role-based access and safekeeping of the clinical record in accordance with NOM-004-SSA3-2012.</string>
+
+    <string name="privacidad_9_titulo">9. Changes to this notice</string>
+    <string name="privacidad_9_texto">We will publish any changes in the app and on the website along with their update date.</string>
+</resources>
