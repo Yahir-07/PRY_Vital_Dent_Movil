@@ -58,8 +58,8 @@
     <string name="etiqueta_sexo">Sexo *</string>
     <string name="etiqueta_telefono">Teléfono *</string>
     <string name="etiqueta_domicilio">Domicilio</string>
-    <string name="etiqueta_hora_disponible">Hora disponible *</string>
-    <string name="etiqueta_motivo_cita">Motivo de la cita *</string>
+    <string name="etiqueta_hora_disponible">3. Selecciona un horario *</string>
+    <string name="etiqueta_motivo_cita">4. Elige o escribe el motivo de la cita *</string>
     <string name="etiqueta_medio_pago">Medio de pago *</string>
     <string name="etiqueta_concepto">Concepto</string>
     <string name="etiqueta_total_pagar">Total a pagar</string>
@@ -73,12 +73,17 @@
     <string name="placeholder_fecha">dd/mm/aaaa</string>
     <string name="placeholder_domicilio">Calle, número y colonia</string>
     <string name="placeholder_motivo">Elige un motivo o escríbelo</string>
+    <string name="etiqueta_doctor_cita">1. Selecciona un doctor</string>
+    <string name="placeholder_doctor">Toca aquí para ver los doctores</string>
+    <string name="agendar_instrucciones">Sigue estos pasos para agendar tu cita y al final toca Confirmar cita.</string>
+    <string name="etiqueta_fecha_cita">2. Selecciona una fecha</string>
+    <string name="cd_calendario_cita">Calendario para elegir la fecha de la cita</string>
     <string name="placeholder_repite_contrasena">Repite la contraseña nueva</string>
     <string name="ayuda_contrasena">Mínimo 8 caracteres, empieza con mayúscula y lleva un carácter especial</string>
     <string name="acepto_aviso_privacidad">Acepto el aviso de privacidad.</string>
     <string name="separador_o">o</string>
 
-    <string-array name="opciones_sexo">
+    <string-array name="opciones_sexo" translatable="false">
         <item>Mujer</item>
         <item>Hombre</item>
         <item>Prefiero no decir</item>
@@ -148,8 +153,8 @@
     <string name="tab_anteriores_conteo">Anteriores (%1$d)</string>
     <string name="citas_anteriores_recientes">Anteriores recientes</string>
     <string name="agendar_titulo">Agendar cita</string>
-    <string name="agendar_subtitulo">Elige fecha, hora y motivo</string>
-    <string name="hora_disponible_fecha">Hora disponible * · %1$s</string>
+    <string name="agendar_subtitulo">Elige doctor, fecha, hora y motivo</string>
+    <string name="hora_disponible_fecha">3. Selecciona un horario * · %1$s</string>
     <string name="agendar_nota_horarios">Los horarios tachados ya están ocupados.</string>
     <string name="cita_agendada_titulo">Cita agendada</string>
     <string name="cita_agendada_subtitulo">El consultorio confirmará tu cita.</string>
@@ -199,6 +204,12 @@
     <string name="perfil_domicilio">Domicilio</string>
     <string name="perfil_cuenta">Cuenta</string>
     <string name="perfil_huella_pagos">Huella para pagos</string>
+    <string name="perfil_idioma">Idioma</string>
+    <string name="perfil_idioma_titulo">Elige el idioma de la app</string>
+    <string-array name="nombres_idiomas" translatable="false">
+        <item>Español</item>
+        <item>English</item>
+    </string-array>
     <string name="formato_paciente_desde">Paciente desde %1$s</string>
     <string name="cambiar_contrasena_titulo">Cambiar contraseña</string>
     <string name="requisito_longitud">Al menos 8 caracteres</string>
@@ -258,7 +269,7 @@
     <string name="antecedente_bruxismo">Bruxismo</string>
     <string name="antecedente_ninguno">Ninguno</string>
     <string name="accion_atras">Atrás</string>
-    <string-array name="opciones_tipo_sangre">
+    <string-array name="opciones_tipo_sangre" translatable="false">
         <item>O+</item>
         <item>O−</item>
         <item>A+</item>
@@ -279,7 +290,7 @@
     <string name="placeholder_opcional">Opcional</string>
     <string name="emergencia_aviso">Solo lo usaremos si surge una emergencia durante tu atención.</string>
     <string name="accion_finalizar">Finalizar</string>
-    <string-array name="opciones_parentesco">
+    <string-array name="opciones_parentesco" translatable="false">
         <item>Madre</item>
         <item>Padre</item>
         <item>Pareja</item>
@@ -289,7 +300,7 @@
     </string-array>
 
     <!-- Motivos de la cita, son los mismos de la web + la valoración de brackets -->
-    <string-array name="opciones_motivo_cita">
+    <string-array name="opciones_motivo_cita" translatable="false">
         <item>Valoración general</item>
         <item>Valoración de brackets</item>
         <item>Limpieza dental</item>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="multimedia_titulo">Videos and audios</string>
+    <string name="multimedia_subtitulo">Learn how to care for your smile</string>
+    <string name="multimedia_titulo_video">Video</string>
+    <string name="multimedia_titulo_audio">Audio</string>
+    <string name="multimedia_tab_todo">All</string>
+    <string name="multimedia_tab_videos">Videos</string>
+    <string name="multimedia_tab_audios">Audios</string>
+    <string name="multimedia_tipo_video">VIDEO</string>
+    <string name="multimedia_tipo_audio">AUDIO</string>
+    <string name="multimedia_aviso">Tap a video or audio to play it. They play from the Vital Dent server.</string>
+    <string name="multimedia_aviso_pantalla_completa">Tap the video to see the controls. Use the full-screen button to watch it in landscape.</string>
+    <string name="multimedia_reintentar">Retry</string>
+    <string name="multimedia_tiempo_cero">0:00</string>
+    <string name="multimedia_menos_10">−10 s</string>
+    <string name="multimedia_mas_10">+10 s</string>
+
+    <string name="inicio_multimedia">Videos and audios</string>
+    <string name="inicio_multimedia_detalle">Guides to care for your braces</string>
+
+    <string name="cd_reproducir">Play</string>
+    <string name="cd_pausar">Pause</string>
+    <string name="cd_retroceder">Rewind 10 seconds</string>
+    <string name="cd_adelantar">Forward 10 seconds</string>
+    <string name="cd_barra_progreso">Audio progress</string>
+</resources>

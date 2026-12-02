@@ -4,6 +4,12 @@ import android.content.Context
 
 class clsAgendarCitaModelo(private val contexto: Context) {
 
+    fun ObtenerDoctores(alTerminar: (Boolean, String, List<DataDoctor>) -> Unit) {
+        RetrofitClient.Ejecutar(contexto, RetrofitClient.api.ObtenerDoctores()) { exito, mensaje, datos ->
+            alTerminar(exito, mensaje, datos ?: emptyList())
+        }
+    }
+
     // GET horarios.php?fecha=dd/MM/yyyy&idDoctor=: horas del día y si están libres
     fun ObtenerHorasDisponibles(fecha: String, idDoctor: String, alTerminar: (Boolean, String, List<DataHora>) -> Unit) {
         val llamada = RetrofitClient.api.ObtenerHorarios(clsSesion.ObtenerToken(contexto), fecha, idDoctor)

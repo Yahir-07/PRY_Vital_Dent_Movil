@@ -18,6 +18,23 @@ class clsAgendarCitaPresentador(private val vista: clsAgendarCitaVista) {
         idDoctor = idDoctorElegido
     }
 
+    fun CargarDoctores() {
+        modelo.ObtenerDoctores { exito, mensaje, listaDoctores ->
+            if (exito) {
+                vista.MostrarDoctores(listaDoctores, idDoctor)
+            } else {
+                vista.MostrarMensaje(mensaje)
+            }
+        }
+    }
+
+    fun SeleccionarDoctor(idDoctorElegido: String) {
+        idDoctor = idDoctorElegido
+        if (fechaSeleccionada.isNotEmpty()) {
+            SeleccionarFecha(fechaSeleccionada)
+        }
+    }
+
     fun SeleccionarFecha(fecha: String) {
         fechaSeleccionada = fecha
         horaSeleccionada = "" // al cambiar de día hay que volver a elegir hora

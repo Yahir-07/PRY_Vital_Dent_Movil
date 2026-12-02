@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vital Dent</string>
+    <string name="app_marca">Vital Dent</string>
+
+    <string name="nav_inicio">Home</string>
+    <string name="nav_citas">Appointments</string>
+    <string name="nav_tratamientos">Treatments</string>
+    <string name="nav_pagos">Payments</string>
+    <string name="nav_perfil">Profile</string>
+
+    <string name="cd_regresar">Go back</string>
+    <string name="cd_logo">Vital Dent logo</string>
+    <string name="cd_elegir_fecha">Choose date</string>
+    <string name="cd_tarjeta_guardada">Use saved card</string>
+    <string name="cd_foto_bienvenida">Dentist treating a patient at the clinic</string>
+    <string name="cd_ver_doctor">View doctor profile</string>
+
+    <string name="accion_iniciar_sesion">Sign in</string>
+    <string name="accion_crear_cuenta">Create account</string>
+    <string name="accion_olvidaste_contrasena">Forgot your password?</string>
+    <string name="accion_ingresar_huella">Sign in with fingerprint</string>
+    <string name="accion_enviar_enlace">Send link</string>
+    <string name="accion_volver_iniciar_sesion">Back to sign in</string>
+    <string name="accion_continuar">Continue</string>
+    <string name="accion_agendar_nueva_cita">Book new appointment</string>
+    <string name="accion_confirmar_cita">Confirm appointment</string>
+    <string name="accion_ver_mis_citas">View my appointments</string>
+    <string name="accion_volver_inicio">Back to home</string>
+    <string name="accion_pagar_ahora">Pay now</string>
+    <string name="accion_pagar">Pay</string>
+    <string name="accion_pagar_monto">Pay %1$s</string>
+    <string name="accion_cancelar_pago">Cancel payment</string>
+    <string name="accion_ver_mis_pagos">View my payments</string>
+    <string name="accion_editar">Edit</string>
+    <string name="accion_cerrar_sesion">Sign out</string>
+    <string name="accion_cancelar">Cancel</string>
+    <string name="accion_aceptar">OK</string>
+    <string name="accion_guardar_cambios">Save changes</string>
+    <string name="accion_usar_huella">Use fingerprint</string>
+
+    <string name="campos_obligatorios">Fields marked with * are required</string>
+    <string name="etiqueta_nombre_usuario">Full name *</string>
+    <string name="etiqueta_correo">Email *</string>
+    <string name="etiqueta_usuario_o_correo">Username or email *</string>
+    <string name="etiqueta_contrasena">Password *</string>
+    <string name="etiqueta_confirmar_contrasena">Confirm password *</string>
+    <string name="etiqueta_contrasena_actual">Current password *</string>
+    <string name="etiqueta_contrasena_nueva">New password *</string>
+    <string name="etiqueta_confirmar_contrasena_nueva">Confirm new password *</string>
+    <string name="etiqueta_nombre">First name(s) *</string>
+    <string name="etiqueta_apellido_paterno">Paternal last name *</string>
+    <string name="etiqueta_apellido_materno">Maternal last name</string>
+    <string name="etiqueta_fecha_nacimiento">Date of birth *</string>
+    <string name="etiqueta_sexo">Sex *</string>
+    <string name="etiqueta_telefono">Phone *</string>
+    <string name="etiqueta_domicilio">Address</string>
+    <string name="etiqueta_hora_disponible">3. Select a time *</string>
+    <string name="etiqueta_motivo_cita">4. Choose or type the reason for the appointment *</string>
+    <string name="etiqueta_medio_pago">Payment method *</string>
+    <string name="etiqueta_concepto">Concept</string>
+    <string name="etiqueta_total_pagar">Total to pay</string>
+    <string name="etiqueta_fecha">Date</string>
+    <string name="etiqueta_medio">Method</string>
+    <string name="etiqueta_autorizado_con">Authorized with</string>
+    <string name="etiqueta_folio">Reference</string>
+    <string name="etiqueta_estado">Status</string>
+
+    <string name="placeholder_correo">name@email.com</string>
+    <string name="placeholder_fecha">dd/mm/yyyy</string>
+    <string name="placeholder_domicilio">Street, number and neighborhood</string>
+    <string name="placeholder_motivo">Choose a reason or type it</string>
+    <string name="etiqueta_doctor_cita">1. Select a doctor</string>
+    <string name="placeholder_doctor">Tap here to see the doctors</string>
+    <string name="agendar_instrucciones">Follow these steps to book your appointment and then tap Confirm appointment.</string>
+    <string name="etiqueta_fecha_cita">2. Select a date</string>
+    <string name="cd_calendario_cita">Calendar to choose the appointment date</string>
+    <string name="placeholder_repite_contrasena">Repeat the new password</string>
+    <string name="ayuda_contrasena">At least 8 characters, starting with a capital letter and including a special character</string>
+    <string name="acepto_aviso_privacidad">I accept the privacy notice.</string>
+    <string name="separador_o">or</string>
+
+    <string name="error_credenciales">Incorrect username or password.</string>
+    <string name="error_revisa_contrasena">Check your password</string>
+    <string name="error_contrasenas_no_coinciden">Passwords do not match</string>
+    <string name="error_telefono_10_digitos">Enter a 10-digit phone number</string>
+    <string name="error_campo_obligatorio">This field is required</string>
+    <string name="error_correo_invalido">Enter a valid email address</string>
+    <plurals name="error_huella_intentos">
+        <item quantity="one">Fingerprint not recognized. You have %1$d attempt left.</item>
+        <item quantity="other">Fingerprint not recognized. You have %1$d attempts left.</item>
+    </plurals>
+
+    <string name="bienvenida_lema">Your appointments, treatments and dental history in one place.</string>
+    <string name="bienvenida_sin_cuenta">Don\'t have an account?</string>
+    <string name="bienvenida_pie">Vital Dent Clinic · Huejutla, Hgo.</string>
+
+    <string name="crear_cuenta_titulo">Create account</string>
+    <string name="crear_cuenta_subtitulo">Sign up as a patient</string>
+    <string name="enlace_ya_tienes_cuenta">Already have an account? <font color="#22749E">Sign in</font></string>
+
+    <string name="iniciar_sesion_titulo">Sign in</string>
+    <string name="iniciar_sesion_subtitulo">Sign in to your Vital Dent account</string>
+    <string name="enlace_no_tienes_cuenta">Don\'t have an account? <font color="#22749E">Create account</font></string>
+
+    <string name="recuperar_titulo">Recover password</string>
+    <string name="recuperar_descripcion">We will send you a link to create a new password.</string>
+    <string name="recuperar_aviso_enviado">If the email is registered, you will receive the link in a few minutes.</string>
+
+    <string name="datos_personales_titulo">Tell us about yourself</string>
+    <string name="datos_personales_paso">Step 1 of 3 · Personal information</string>
+
+    <string name="inicio_saludo">Hi, %1$s</string>
+    <string name="rol_paciente">Patient</string>
+    <string name="inicio_tu_proxima_cita">Your next appointment</string>
+    <string name="inicio_agendar_cita">Book appointment</string>
+    <string name="inicio_agendar_cita_detalle">Choose day and time</string>
+    <string name="inicio_tratamientos">Treatments</string>
+    <plurals name="inicio_tratamientos_activos">
+        <item quantity="one">%1$d active</item>
+        <item quantity="other">%1$d active</item>
+    </plurals>
+    <plurals name="inicio_pagos_pendientes">
+        <item quantity="one">%1$d pending</item>
+        <item quantity="other">%1$d pending</item>
+    </plurals>
+    <string name="formato_porcentaje">%1$d %%</string>
+    <string name="formato_sesion_de">Session %1$d of %2$d</string>
+    <string name="formato_sesiones_de">%1$d of %2$d sessions</string>
+
+    <string name="citas_titulo">My appointments</string>
+    <string name="tab_proximas">Upcoming</string>
+    <string name="tab_anteriores">Past</string>
+    <string name="tab_proximas_conteo">Upcoming (%1$d)</string>
+    <string name="tab_anteriores_conteo">Past (%1$d)</string>
+    <string name="citas_anteriores_recientes">Recent past appointments</string>
+    <string name="agendar_titulo">Book appointment</string>
+    <string name="agendar_subtitulo">Choose doctor, date, time and reason</string>
+    <string name="hora_disponible_fecha">3. Select a time * · %1$s</string>
+    <string name="agendar_nota_horarios">Crossed-out times are already taken.</string>
+    <string name="cita_agendada_titulo">Appointment booked</string>
+    <string name="cita_agendada_subtitulo">The clinic will confirm your appointment.</string>
+
+    <string name="tratamientos_titulo">My treatments</string>
+    <string name="tab_en_curso">In progress</string>
+    <string name="tab_finalizados">Completed</string>
+    <string name="tratamientos_aviso">Tap a treatment to see its progress session by session.</string>
+    <string name="detalle_avances_registrados">Recorded progress</string>
+    <string name="formato_fin_estimado">Estimated end: %1$s</string>
+    <string name="historial_titulo">Medical history</string>
+    <string name="historial_subtitulo">Read only</string>
+    <string name="historial_aviso_solo_lectura">Read-only record. To correct any information, talk to your doctor.</string>
+    <string name="historial_alergias">Allergies</string>
+    <string name="filtro_todo">All</string>
+    <string name="filtro_consultas">Consultations</string>
+    <string name="filtro_recetas">Prescriptions</string>
+    <string name="filtro_tratamientos">Treatments</string>
+
+    <string name="pagos_titulo">Payments</string>
+    <string name="pagos_saldo_pendiente">Outstanding balance</string>
+    <string name="tab_realizados">Completed</string>
+    <string name="tab_pendientes">Pending</string>
+    <string name="tab_pendientes_conteo">Pending (%1$d)</string>
+    <string name="realizar_pago_titulo">Make a payment</string>
+    <string name="pago_agregar_tarjeta">Add new card</string>
+    <string name="pago_aviso_cifrado">Secure payment over HTTPS. You enter your card details in Mercado Pago: Vital Dent does not receive or store them.</string>
+    <string name="etiqueta_tratamiento_pagar">Treatment to pay *</string>
+    <string name="etiqueta_monto_pagar">Amount to pay *</string>
+    <string name="ayuda_monto_maximo">You can pay part of it. Maximum %1$s</string>
+    <string name="pago_mercado_pago">Mercado Pago</string>
+    <string name="pago_mercado_pago_detalle">Credit or debit card on the secure Mercado Pago page</string>
+    <string name="pago_sin_saldo">You have no pending payments</string>
+    <string name="pago_nota_huella">Your fingerprint will be required to authorize the payment</string>
+    <string name="formato_vence">Expires %1$s</string>
+    <string name="confirmar_pago_titulo">Confirm your payment</string>
+    <string name="confirmar_pago_instruccion">Place your finger on the sensor</string>
+    <string name="pago_aprobado_titulo">Payment approved</string>
+    <string name="metodo_huella_digital">Fingerprint</string>
+
+    <string name="perfil_datos_contacto">Contact information</string>
+    <string name="perfil_telefono">Phone</string>
+    <string name="perfil_correo">Email</string>
+    <string name="perfil_domicilio">Address</string>
+    <string name="perfil_cuenta">Account</string>
+    <string name="perfil_huella_pagos">Fingerprint for payments</string>
+    <string name="perfil_idioma">Language</string>
+    <string name="perfil_idioma_titulo">Choose the app language</string>
+    <string name="formato_paciente_desde">Patient since %1$s</string>
+    <string name="cambiar_contrasena_titulo">Change password</string>
+    <string name="requisito_longitud">At least 8 characters</string>
+    <string name="requisito_mayuscula">Starts with a capital letter</string>
+    <string name="requisito_numero">One special character (!@#$%&amp;*)</string>
+    <string name="requisito_distinta">Different from the current one</string>
+
+    <string name="aviso_sin_conexion">No internet connection. Showing the last saved information.</string>
+    <string name="sesion_expirada_titulo">Your session ended</string>
+    <string name="sesion_expirada_mensaje">For your security, we signed you out due to inactivity.</string>
+
+    <string name="estado_confirmada">Confirmed</string>
+    <string name="estado_pendiente">Pending</string>
+    <string name="estado_atendida">Attended</string>
+    <string name="estado_cancelada">Cancelled</string>
+    <string name="estado_pendiente_confirmar">Awaiting confirmation</string>
+    <string name="estado_en_curso">In progress</string>
+    <string name="estado_finalizado">Completed</string>
+    <string name="estado_aprobado">Approved</string>
+    <string name="estado_rechazado">Declined</string>
+    <string name="estado_activada">On</string>
+    <string name="estado_desactivada">Off</string>
+
+    <string name="etiqueta_codigo_postal">ZIP code</string>
+    <string name="etiqueta_datos_domicilio">Address details</string>
+    <string name="etiqueta_localidad">Town or neighborhood</string>
+    <string name="etiqueta_calle">Street</string>
+    <string name="etiqueta_referencia">Landmark</string>
+    <string name="placeholder_codigo_postal">43000</string>
+    <string name="placeholder_datos_domicilio">State, municipality</string>
+    <string name="placeholder_localidad">E.g. Centro</string>
+    <string name="placeholder_calle">Street and number</string>
+    <string name="nota_datos_obligatorios">(*) Required fields</string>
+
+    <string name="datos_clinicos_titulo">Your health and history</string>
+    <string name="datos_clinicos_paso">Step 2 of 3 · Clinical information</string>
+    <string name="etiqueta_tipo_sangre">Blood type *</string>
+    <string name="etiqueta_tiene_alergia">Do you have any allergies? *</string>
+    <string name="etiqueta_alergico_a">What are you allergic to?</string>
+    <string name="ayuda_alergias">Medications, latex, anesthesia or food</string>
+    <string name="etiqueta_antecedentes_odontologicos">Dental history</string>
+    <string name="etiqueta_enfermedades">Diseases or medical conditions</string>
+    <string name="placeholder_enfermedades">E.g. diabetes, hypertension</string>
+    <string name="etiqueta_medicamentos">Current medications</string>
+    <string name="placeholder_medicamentos">Name and frequency</string>
+    <string name="etiqueta_motivo_consulta">Reason for the visit *</string>
+    <string name="opcion_si">Yes</string>
+    <string name="opcion_no">No</string>
+    <string name="antecedente_ortodoncia_previa">Previous orthodontics</string>
+    <string name="antecedente_extracciones">Extractions</string>
+    <string name="antecedente_endodoncia">Root canal</string>
+    <string name="antecedente_sangrado_encias">Bleeding gums</string>
+    <string name="antecedente_bruxismo">Bruxism</string>
+    <string name="antecedente_ninguno">None</string>
+    <string name="accion_atras">Back</string>
+
+    <string name="emergencia_titulo">Who should we contact?</string>
+    <string name="emergencia_paso">Step 3 of 3 · Emergency contact</string>
+    <string name="etiqueta_nombre_completo">Full name *</string>
+    <string name="etiqueta_parentesco">Relationship *</string>
+    <string name="etiqueta_telefono_alternativo">Alternate phone</string>
+    <string name="placeholder_opcional">Optional</string>
+    <string name="emergencia_aviso">We will only use it if an emergency occurs during your care.</string>
+    <string name="accion_finalizar">Finish</string>
+
+    <string name="brackets_titulo">Types of braces</string>
+    <string name="brackets_subtitulo">Learn about the options and request an evaluation</string>
+    <string name="filtro_todos">All</string>
+    <string name="filtro_esteticos">Aesthetic</string>
+    <string name="filtro_clasicos">Classic</string>
+    <string name="accion_ver_caracteristicas">▸ See features</string>
+    <string name="accion_solicitar_valoracion">Request evaluation</string>
+    <string name="accion_agregar_tratamiento">Add treatment</string>
+    <string name="brackets_metalicos_etiqueta">Classic option</string>
+    <string name="brackets_metalicos_nombre">Metal braces</string>
+    <string name="brackets_metalicos_descripcion">Metal brackets placed on the outer surface of the teeth.</string>
+    <string name="brackets_metalicos_caracteristicas">• High-strength stainless steel\n• Compatible with colored ligatures</string>
+    <string name="brackets_ceramicos_etiqueta">Discreet look</string>
+    <string name="brackets_ceramicos_nombre">Ceramic braces</string>
+    <string name="brackets_ceramicos_descripcion">Tooth-colored brackets placed on the outer surface.</string>
+    <string name="brackets_ceramicos_caracteristicas">• Ceramic material that rarely stains\n• Less noticeable than metal ones</string>
+    <string name="brackets_zafiro_etiqueta">Clear brackets</string>
+    <string name="brackets_zafiro_nombre">Sapphire braces</string>
+    <string name="brackets_zafiro_descripcion">Clear brackets attached to the tooth surface.</string>
+    <string name="brackets_zafiro_caracteristicas">• Nearly invisible sapphire crystal\n• Very strong and does not change color</string>
+    <string name="brackets_autoligables_etiqueta">Built-in mechanism</string>
+    <string name="brackets_autoligables_nombre">Self-ligating braces</string>
+    <string name="brackets_autoligables_descripcion">A mechanism holds the archwire without elastic ligatures.</string>
+    <string name="brackets_autoligables_caracteristicas">• Less friction on the archwire\n• Faster adjustment appointments</string>
+
+    <string name="sesion_por_terminar_titulo">Your session is about to end</string>
+    <string name="sesion_por_terminar_mensaje">For your security, we will sign you out in %1$s due to inactivity.</string>
+    <string name="accion_seguir_conectado">Stay signed in</string>
+
+    <string name="perfil_consultorio">Clinic</string>
+    <string name="doctores_titulo">Our doctors</string>
+    <string name="doctores_subtitulo">Vital Dent medical team</string>
+    <string name="doctores_equipo_medico">Medical team</string>
+    <string name="doctores_descripcion">Meet the specialists who take care of your smile. Tap a doctor to see their profile.</string>
+    <string name="formato_cedula">Professional license %1$s</string>
+    <string name="perfil_doctor_titulo">Doctor profile</string>
+    <string name="perfil_doctor_subtitulo">Our doctors / %1$s</string>
+    <string name="perfil_doctor_sobretitulo">Doctor profile</string>
+    <string name="perfil_doctor_otros">Other doctors</string>
+    <string name="accion_agendar_cita">Book an appointment</string>
+    <string name="accion_llamar_consultorio">Call the clinic</string>
+    <string name="accion_como_llegar">Get directions</string>
+    <string name="contacto_titulo">Contact and hours</string>
+    <string name="contacto_subtitulo">Vital Dent Clinic</string>
+    <string name="contacto_direccion">Address</string>
+    <string name="contacto_telefono">Phone</string>
+    <string name="contacto_horario">Opening hours</string>
+    <string name="dia_lunes_viernes">Monday to Friday</string>
+    <string name="dia_sabado">Saturday</string>
+    <string name="dia_domingo">Sunday</string>
+    <string name="horario_cerrado">Closed</string>
+    <string name="placeholder_telefono">10 digits</string>
+</resources>

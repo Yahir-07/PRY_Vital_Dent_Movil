@@ -362,6 +362,26 @@
                         app:layout_constraintTop_toBottomOf="@+id/swHuellaPagos" />
 
                     <TextView
+                        android:id="@+id/tvIdioma"
+                        style="@style/VitalDent.Texto.FilaMenu"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/perfil_idioma"
+                        android:drawableEnd="@drawable/ic_chevron_derecha"
+                        android:drawableStart="@drawable/ic_idioma"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/divCuenta2" />
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:id="@+id/divCuenta3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvIdioma" />
+
+                    <TextView
                         android:id="@+id/tvCerrarSesion"
                         style="@style/VitalDent.Texto.FilaMenu"
                         android:layout_width="0dp"
@@ -372,7 +392,7 @@
                         android:drawableStart="@drawable/ic_salir"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/divCuenta2" />
+                        app:layout_constraintTop_toBottomOf="@+id/divCuenta3" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
         </androidx.constraintlayout.widget.ConstraintLayout>
