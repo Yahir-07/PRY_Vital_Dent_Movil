@@ -54,6 +54,32 @@ fun MaterialToolbar.mostrarLogo() {
     }
 }
 
+// Foto del doctor que sube el admin en la web. Si no tiene o no carga, se ocultan y quedan las iniciales.
+fun ImageView.mostrarFotoDoctor(url: String?) {
+    tag = url
+    if (url.isNullOrBlank() || pantallaCerrada()) {
+        setImageDrawable(null)
+        visibility = View.GONE
+        return
+    }
+    Glide.with(this)
+        .load(url)
+        .centerCrop()
+        .into(object : CustomTarget<Drawable>() {
+            override fun onResourceReady(resource: Drawable, transition: Transition<in Drawable>?) {
+                if (tag != url) return
+                setImageDrawable(resource)
+                visibility = View.VISIBLE
+            }
+
+            override fun onLoadFailed(errorDrawable: Drawable?) {
+                if (tag == url) visibility = View.GONE
+            }
+
+            override fun onLoadCleared(placeholder: Drawable?) {}
+        })
+}
+
 private fun View.pantallaCerrada(): Boolean {
     var ctx = context
     while (ctx is ContextWrapper) {

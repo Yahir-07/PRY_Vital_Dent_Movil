@@ -82,6 +82,7 @@ class clsMisTratamientosVista : AppCompatActivity() {
     fun MostrarTiposBrackets() {
         rvTratamientos.visibility = View.GONE
         fcvTiposBrackets.visibility = View.VISIBLE
+        (supportFragmentManager.findFragmentById(R.id.fcvTiposBrackets) as? clsTipoBracketsVista)?.Recargar()
     }
 
     fun MostrarLista() {

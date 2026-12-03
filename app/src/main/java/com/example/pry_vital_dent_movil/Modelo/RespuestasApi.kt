@@ -90,7 +90,9 @@ data class DatosPerfilDoctor(
     val clinica: String,
     val cedula: String,
     val descripcion: String,
-    val otros: List<DataDoctorCompacto>?
+    val otros: List<DataDoctorCompacto>?,
+    val fotoUrl: String? = null,
+    val telefono: String? = null   // teléfono del consultorio que edita el admin
 )
 
 data class DatosAvanceTratamiento(

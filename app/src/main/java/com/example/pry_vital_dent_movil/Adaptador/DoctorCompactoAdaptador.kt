@@ -8,6 +8,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.pry_vital_dent_movil.Modelo.DataDoctorCompacto
 import com.example.pry_vital_dent_movil.R
+import com.example.pry_vital_dent_movil.Vista.mostrarFotoDoctor
 
 class DoctorCompactoAdaptador(
     private var listaDoctores: List<DataDoctorCompacto>,
@@ -16,6 +17,7 @@ class DoctorCompactoAdaptador(
 
     class DoctorCompactoViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvDoctorIniciales: TextView = view.findViewById(R.id.tvDoctorIniciales)
+        val ivDoctorFoto: ImageView = view.findViewById(R.id.ivDoctorFoto)
         val tvDoctorNombre: TextView = view.findViewById(R.id.tvDoctorNombre)
         val tvDoctorEspecialidad: TextView = view.findViewById(R.id.tvDoctorEspecialidad)
         val ivDoctorIr: ImageView = view.findViewById(R.id.ivDoctorIr)
@@ -31,6 +33,7 @@ class DoctorCompactoAdaptador(
         val doctor = listaDoctores[position]
 
         holder.tvDoctorIniciales.text = doctor.iniciales
+        holder.ivDoctorFoto.mostrarFotoDoctor(doctor.fotoUrl)
         holder.tvDoctorNombre.text = doctor.nombre
         holder.tvDoctorEspecialidad.text = doctor.especialidad
 
