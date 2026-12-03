@@ -1,5 +1,6 @@
 package com.example.pry_vital_dent_movil.InterfaceAPI
 
+import com.example.pry_vital_dent_movil.Modelo.DataCatalogo
 import com.example.pry_vital_dent_movil.Modelo.DataCita
 import com.example.pry_vital_dent_movil.Modelo.DataDoctor
 import com.example.pry_vital_dent_movil.Modelo.DataHora
@@ -236,6 +237,11 @@ interface ApiService {
         @Field("dispositivo") dispositivo: String,
         @Field("accion") accion: String
     ): Call<RespuestaApi<Any>>
+
+    // Catálogo de tratamientos que edita el admin en la web
+    // url = RetrofitClient.URL_CORREOS + "catalogo.php" (carpeta APIs-VD)
+    @GET
+    fun ObtenerCatalogo(@Url url: String): Call<RespuestaApi<List<DataCatalogo>>>
 
     @GET("imagenes.php")
     fun ObtenerImagenes(@Query("seccion") seccion: String?): Call<RespuestaApi<Map<String, String>>>
