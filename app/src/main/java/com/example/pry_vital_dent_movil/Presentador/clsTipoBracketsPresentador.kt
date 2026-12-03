@@ -27,10 +27,12 @@ class clsTipoBracketsPresentador(private val vista: clsTipoBracketsVista) {
         }
     }
 
-    // Pestaña 0 = Todos; las demás son las especialidades en el orden del catálogo
+    // Pestaña 0 = Todos; las demás son las especialidades en el orden del catálogo.
+    // Muestra lo que ya hay y vuelve a pedir el catálogo por si el admin lo cambió.
     fun FiltrarCatalogo(posicionTab: Int) {
         filtro = especialidades.getOrNull(posicionTab - 1)
         MostrarFiltrado()
+        CargarCatalogo()
     }
 
     fun ClickVerCaracteristicas(estanVisibles: Boolean): Boolean {

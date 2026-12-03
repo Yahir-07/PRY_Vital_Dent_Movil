@@ -47,13 +47,28 @@
                     android:orientation="vertical"
                     android:padding="@dimen/vd_espacio_l">
 
-                    <TextView
-                        android:id="@+id/tvDoctorIniciales"
-                        style="@style/VitalDent.Avatar"
-                        android:layout_width="@dimen/vd_avatar_doctor_grande"
-                        android:layout_height="@dimen/vd_avatar_doctor_grande"
-                        android:textSize="@dimen/vd_texto_marca"
-                        tools:text="@string/ej_doctor_1_iniciales" />
+                    <!-- Iniciales con la foto encima cuando el admin subió una -->
+                    <FrameLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/tvDoctorIniciales"
+                            style="@style/VitalDent.Avatar"
+                            android:layout_width="@dimen/vd_avatar_doctor_grande"
+                            android:layout_height="@dimen/vd_avatar_doctor_grande"
+                            android:textSize="@dimen/vd_texto_marca"
+                            tools:text="@string/ej_doctor_1_iniciales" />
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/ivDoctorFoto"
+                            android:layout_width="@dimen/vd_avatar_doctor_grande"
+                            android:layout_height="@dimen/vd_avatar_doctor_grande"
+                            android:contentDescription="@null"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone"
+                            app:shapeAppearanceOverlay="@style/ShapeAppearance.VitalDent.Redondeado" />
+                    </FrameLayout>
 
                     <TextView
                         style="@style/VitalDent.Texto.Sobretitulo"

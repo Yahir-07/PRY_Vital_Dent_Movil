@@ -45,6 +45,11 @@ class clsNuestrosDoctoresVista : AppCompatActivity() {
         rvDoctores.adapter = adaptador
 
         presentador = clsNuestrosDoctoresPresentador(this)
+    }
+
+    // Se recarga cada vez que se vuelve a la pantalla, así aparecen los cambios que haga el admin
+    override fun onResume() {
+        super.onResume()
         presentador.CargarDoctores()
     }
 

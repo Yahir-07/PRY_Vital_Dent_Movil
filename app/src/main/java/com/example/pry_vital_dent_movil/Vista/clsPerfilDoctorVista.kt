@@ -3,6 +3,7 @@ package com.example.pry_vital_dent_movil.Vista
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -27,6 +28,7 @@ class clsPerfilDoctorVista : AppCompatActivity() {
     private lateinit var tbPerfilDoctor: MaterialToolbar
     private lateinit var cvPerfilDoctor: MaterialCardView
     private lateinit var tvDoctorIniciales: TextView
+    private lateinit var ivDoctorFoto: ImageView
     private lateinit var tvDoctorNombre: TextView
     private lateinit var tvDoctorEspecialidad: TextView
     private lateinit var tvDoctorClinica: TextView
@@ -46,6 +48,7 @@ class clsPerfilDoctorVista : AppCompatActivity() {
         tbPerfilDoctor = findViewById(R.id.tbPerfilDoctor)
         cvPerfilDoctor = findViewById(R.id.cvPerfilDoctor)
         tvDoctorIniciales = findViewById(R.id.tvDoctorIniciales)
+        ivDoctorFoto = findViewById(R.id.ivDoctorFoto)
         tvDoctorNombre = findViewById(R.id.tvDoctorNombre)
         tvDoctorEspecialidad = findViewById(R.id.tvDoctorEspecialidad)
         tvDoctorClinica = findViewById(R.id.tvDoctorClinica)
@@ -84,6 +87,10 @@ class clsPerfilDoctorVista : AppCompatActivity() {
         tvDoctorDescripcion.text = descripcion
     }
 
+    fun MostrarFoto(url: String?) {
+        ivDoctorFoto.mostrarFotoDoctor(url)
+    }
+
     fun MostrarOtrosDoctores(lista: List<DataDoctorCompacto>) {
         doctorCompactoAdaptador.actualizarLista(lista)
     }
@@ -97,8 +104,8 @@ class clsPerfilDoctorVista : AppCompatActivity() {
         intent.putExtra(clsAgendarCitaVista.EXTRA_ID_DOCTOR, idDoctor)
         startActivity(intent)
     }
-    fun LlamarConsultorio() {
-        val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:7718589855"))
+    fun LlamarConsultorio(telefono: String) {
+        val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$telefono"))
         startActivity(intent)
     }
 }

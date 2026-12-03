@@ -25,6 +25,19 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:text="@string/ej_doctor_1_iniciales" />
 
+        <!-- Foto del doctor (la sube el admin en la web); tapa las iniciales cuando hay foto -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivDoctorFoto"
+            android:layout_width="@dimen/vd_avatar_doctor"
+            android:layout_height="@dimen/vd_avatar_doctor"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/tvDoctorIniciales"
+            app:layout_constraintStart_toStartOf="@+id/tvDoctorIniciales"
+            app:layout_constraintTop_toTopOf="@+id/tvDoctorIniciales"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.VitalDent.Redondeado" />
+
         <TextView
             android:id="@+id/tvDoctorNombre"
             style="@style/VitalDent.Texto.TituloTarjeta"

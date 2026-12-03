@@ -21,6 +21,7 @@ class clsTipoBracketsVista : Fragment(R.layout.fragment_tipos_brackets) {
     private lateinit var tlFiltroCatalogo: TabLayout
     private lateinit var tvCatalogoAviso: TextView
     private lateinit var llCatalogo: LinearLayout
+    private var filtrosActuales: List<String>? = null
 
     private val alCambiarFiltro = object : TabLayout.OnTabSelectedListener {
         override fun onTabSelected(tab: TabLayout.Tab?) {
@@ -46,6 +47,11 @@ class clsTipoBracketsVista : Fragment(R.layout.fragment_tipos_brackets) {
         presentador.CargarCatalogo()
     }
 
+    // Mis tratamientos la llama cada vez que muestra el catálogo
+    fun Recargar() {
+        if (isAdded && view != null) presentador.CargarCatalogo()
+    }
+
     fun MostrarMensaje(mensaje: String) {
         Toast.makeText(requireContext(), mensaje, Toast.LENGTH_SHORT).show()
     }
@@ -57,6 +63,8 @@ class clsTipoBracketsVista : Fragment(R.layout.fragment_tipos_brackets) {
     }
 
     fun MostrarFiltros(especialidades: List<String>, seleccionada: Int) {
+        if (especialidades == filtrosActuales && tlFiltroCatalogo.selectedTabPosition == seleccionada) return
+        filtrosActuales = especialidades
         tlFiltroCatalogo.removeOnTabSelectedListener(alCambiarFiltro)
         tlFiltroCatalogo.removeAllTabs()
         tlFiltroCatalogo.addTab(tlFiltroCatalogo.newTab().setText(R.string.filtro_todos))
@@ -89,7 +97,8 @@ class clsTipoBracketsVista : Fragment(R.layout.fragment_tipos_brackets) {
                 fila.addView(tarjeta)
             }
             if (par.size == 1) {
-                val hueco = LinearLayout.LayoutParams(0, 1, 1f)
+                // Mismo alto que la tarjeta; con otro alto la fila se encoge y la tarjeta no se ve
+                val hueco = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
                 hueco.marginStart = separacion
                 fila.addView(Space(requireContext()), hueco)
             }

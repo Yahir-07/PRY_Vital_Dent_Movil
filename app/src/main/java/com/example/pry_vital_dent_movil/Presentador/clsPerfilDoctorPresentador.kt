@@ -8,6 +8,7 @@ class clsPerfilDoctorPresentador(private val vista: clsPerfilDoctorVista) {
 
     private val modelo = clsPerfilDoctorModelo(vista)
     private var idDoctorActual: String = ""
+    private var telefonoConsultorio: String = "7718589855"
 
     // idDoctor vacío = primer doctor de la lista
     fun CargarDatosDoctor(idDoctor: String) {
@@ -15,7 +16,10 @@ class clsPerfilDoctorPresentador(private val vista: clsPerfilDoctorVista) {
             if (exito && datos != null) {
                 idDoctorActual = datos.idDoctor
                 vista.MostrarDetalles(datos.iniciales, datos.nombre, datos.especialidad, datos.clinica, datos.cedula, datos.descripcion)
+                vista.MostrarFoto(datos.fotoUrl)
                 vista.MostrarOtrosDoctores(datos.otros ?: emptyList())
+                // Teléfono del consultorio que edita el admin; solo dígitos y + para marcar
+                datos.telefono?.filter { it.isDigit() || it == '+' }?.takeIf { it.isNotEmpty() }?.let { telefonoConsultorio = it }
             } else {
                 vista.MostrarMensaje(mensaje)
             }
@@ -32,6 +36,6 @@ class clsPerfilDoctorPresentador(private val vista: clsPerfilDoctorVista) {
     }
 
     fun ClickLlamarConsultorio() {
-        vista.LlamarConsultorio()
+        vista.LlamarConsultorio(telefonoConsultorio)
     }
 }
