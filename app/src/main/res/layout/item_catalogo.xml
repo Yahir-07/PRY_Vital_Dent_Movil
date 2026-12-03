@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta de un tratamiento del catálogo (mismo diseño que tenían las tarjetas de brackets) -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="@dimen/vd_espacio_m">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivCatalogoImagen"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/vd_alto_ilustracion_brackets"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:src="@drawable/bg_placeholder"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.VitalDent.Redondeado" />
+
+        <TextView
+            android:id="@+id/tvCatalogoEtiqueta"
+            style="@style/VitalDent.Texto.Sobretitulo.Acento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/vd_espacio_m" />
+
+        <TextView
+            android:id="@+id/tvCatalogoNombre"
+            style="@style/VitalDent.Texto.TituloTarjeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/vd_espacio_xs"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvCatalogoDescripcion"
+            style="@style/VitalDent.Texto.Secundario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/vd_espacio_s" />
+
+        <TextView
+            android:id="@+id/tvCatalogoPrecio"
+            style="@style/VitalDent.Texto.Secundario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/vd_espacio_s"
+            android:textColor="@color/vd_texto_primario"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvCatalogoVerCaracteristicas"
+            style="@style/VitalDent.Texto.Enlace"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/vd_espacio_s"
+            android:background="?attr/selectableItemBackground"
+            android:paddingTop="@dimen/vd_espacio_xs"
+            android:paddingBottom="@dimen/vd_espacio_xs"
+            android:text="@string/accion_ver_caracteristicas" />
+
+        <TextView
+            android:id="@+id/tvCatalogoCaracteristicas"
+            style="@style/VitalDent.Texto.Secundario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/vd_espacio_xs"
+            android:lineSpacingExtra="@dimen/vd_espacio_xs"
+            android:textColor="@color/vd_texto_primario"
+            android:visibility="gone" />
+
+        <!-- Empuja el botón hasta abajo para que quede alineado con la tarjeta de al lado -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCatalogoSolicitarValoracion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/vd_espacio_s"
+            android:paddingStart="@dimen/vd_espacio_s"
+            android:paddingEnd="@dimen/vd_espacio_s"
+            android:text="@string/accion_solicitar_valoracion" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
