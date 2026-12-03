@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalogo_cargando">Cargando catálogo…</string>
+    <string name="catalogo_vacio">Por ahora no hay tratamientos publicados.</string>
+    <string name="catalogo_ocultar_caracteristicas">▾ Ocultar características</string>
+    <string name="catalogo_precio_desde">Desde %1$s MXN</string>
+    <string name="catalogo_precio_valoracion">Precio según valoración</string>
+</resources>
