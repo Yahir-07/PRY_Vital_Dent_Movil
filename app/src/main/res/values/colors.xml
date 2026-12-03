@@ -46,6 +46,14 @@
     <color name="vd_error_fondo">#FFFBEAEA</color>
     <color name="vd_exito">#FF2E9E5B</color>
 
+    <!-- Estados de citas (pastillas sólidas en Mis citas) -->
+    <color name="vd_cita_confirmada">#FF1E8E3E</color>
+    <color name="vd_cita_pendiente">#FFF5B700</color>
+    <color name="vd_cita_pendiente_texto">#FF3D2E00</color>
+    <color name="vd_cita_cancelada">#FFD32F3F</color>
+    <color name="vd_cita_atendida">#FF1971C2</color>
+    <color name="vd_cita_texto">#FFFFFFFF</color>
+
     <!-- Fondo semitransparente para diálogos -->
     <color name="vd_scrim">#9913293D</color>
 </resources>
